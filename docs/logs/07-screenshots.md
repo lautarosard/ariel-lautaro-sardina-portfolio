@@ -19,10 +19,10 @@ Fecha: 2026-12-23. Rama: `stage-7-screenshots`.
 
 ## Repositorios
 
-- Álbum digital: la URL era un placeholder. Sin link.
-- EventQueue: no pasó la revisión. Sin link; el detalle se informó fuera de este repositorio.
+- Álbum digital: revisado (archivos actuales e historial). No se encontraron credenciales, pero quedó sin link a la espera de una confirmación que se pidió fuera de este repositorio.
+- EventQueue: no pasó la revisión. Se lanza sin link, por decisión de Lautaro.
 
-## Textos alternativos, para revisar
+## Textos alternativos (aprobados en los dos idiomas)
 
 - Panel: "Pantalla de administración con el plano de platea: butacas libres, ocupadas y reservadas en distintos colores, dos elegidas en la fila 7 y, al costado, el total, los datos del abonado y la opción de reservar por 72 horas."
   - "Admin screen with the stalls seating plan: free, sold and held seats in different colours, two seats picked in row 7 and, alongside, the total, the subscriber’s details and the option to reserve for 72 hours."
@@ -49,14 +49,21 @@ Fecha: 2026-12-23. Rama: `stage-7-screenshots`.
 - El teléfono tapaba el botón de ampliar del panel y la página se corría 27 px al abrir el diálogo; corregidos.
 - Los toques simulados fallaron en una secuencia; probados por separado funcionan.
 
-## Pendiente
-
-- EventQueue: resolver lo informado y volver a revisar antes de enlazar. Pasar la URL del álbum.
-- El panel muestra precios y el plano de la sala: confirmar que el teatro está de acuerdo si todavía no son públicos.
-- Etapa 8: QA final, imagen de Open Graph, quitar `noindex` y lanzamiento.
-
 ## Corrección de contenido posterior (aprobada)
 
 - El sistema del teatro usa Mercado Pago Checkout Pro, no Checkout Bricks. Cambió el primer destacado técnico del caso de abonos, en los dos idiomas. Los archivos privados de contexto todavía dicen Bricks: vale la corrección.
 - `format:check`, `check` (0 errores), `test` (43/43) y `build`: OK. En código y `dist` (HTML, JS y CSS) no quedan menciones a Bricks ni a pagos sin redirección. Texto revisado a 360, 768, 1280 y 1920 px, sin scroll horizontal.
-- **Pendiente:** el PDF del CV publicado todavía menciona Checkout Bricks. Hay que regenerarlo antes del lanzamiento.
+
+## Cierre de la revisión
+
+- CV nuevos en español e inglés: ninguno menciona Bricks. `/` enlaza el español y `/en/` el inglés con "Download CV (PDF)"; los PDF de `dist` son idénticos a los de `public/cv/`.
+- "Principal" e "Idioma" aprobados.
+- La sección "Structure" de `CLAUDE.md` (no versionado) refleja el proyecto real.
+- `format:check`, `check` (0 errores), `test` (43/43) y `build`: OK.
+
+## Pendiente
+
+- La dirección del sitio impresa en los dos CV no es la de este proyecto; la versión `/en/` de esa dirección responde 404. Corregir antes del lanzamiento.
+- Álbum: confirmar si se enlaza.
+- El panel muestra precios y el plano de la sala: confirmar que el teatro está de acuerdo si todavía no son públicos.
+- Etapa 8: QA final, imagen de Open Graph, quitar `noindex` y lanzamiento.
