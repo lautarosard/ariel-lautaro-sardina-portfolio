@@ -1,0 +1,27 @@
+---
+import { getContent } from '../data/portfolio';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const { a11y, nav } = getContent(Astro.currentLocale);
+---
+
+{nav.length > 0 && (
+  <nav aria-label={a11y.mainNav} class={className}>
+    <ul class="flex justify-between gap-x-2 text-sm md:justify-start md:gap-x-4 md:text-base lg:gap-x-7">
+      {nav.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            class="hover:text-on-brand-muted active:bg-brand-deep inline-flex min-h-11 min-w-11 items-center underline-offset-8 transition-colors duration-200 hover:underline"
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

@@ -26,6 +26,7 @@
   --color-surface: light-dark(#f0f1f4, #1b1e26);
   /* Heavy section rules: softer than ink in dark, where ink is almost white. */
   --color-rule: light-dark(#111318, #5b6273);
+  --color-backdrop: color-mix(in oklab, #000 78%, transparent);
 
   --font-heading: 'Archivo Variable', 'Archivo Fallback', sans-serif;
   --font-sans: 'Instrument Sans Variable', 'Instrument Sans Fallback', sans-serif;
@@ -72,6 +73,9 @@
     /* Follows the system until data-theme, set by the script in <head>, says otherwise. */
     color-scheme: light dark;
     --focus-ring: var(--color-link);
+    --header-height: 3.875rem;
+    /* Anchors and focused elements stop below the sticky header. */
+    scroll-padding-top: calc(var(--header-height) + 0.5rem);
   }
 
   :root[data-theme='light'] {

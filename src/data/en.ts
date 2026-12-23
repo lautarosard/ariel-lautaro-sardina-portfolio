@@ -55,6 +55,7 @@ export const en: Copy = {
     result: 'The result',
     technical: 'How it is built',
     sideProjects: 'Other projects',
+    repoLink: 'View code on GitHub',
   },
   caseStudies: {
     abonos: {
@@ -70,8 +71,9 @@ export const en: Copy = {
         'Once in production, sales and administration will move to a single system, available from any computer and with no dependence on obsolete hardware.',
       highlights: [
         {
-          title: 'Payments without leaving the site',
-          detail: 'Mercado Pago integrated through Checkout Bricks, with no external redirects.',
+          title: 'Payments with Mercado Pago',
+          detail:
+            'Checkout Pro integration: payment is completed on Mercado Pago, and card details never pass through the system.',
         },
         {
           title: 'Reservations that expire on their own',
@@ -121,6 +123,30 @@ export const en: Copy = {
             'Docker images packaged as .tar files. Concurrency handled in PostgreSQL with SELECT ... FOR UPDATE.',
         },
       ],
+    },
+  },
+  screenshots: {
+    note: 'Screens from the system, with fictional data. The interface is in Spanish.',
+    enlarge: 'Enlarge image',
+    close: 'Close',
+    images: {
+      panel: {
+        caption:
+          'Box office panel: seat selection, subscriber details, and immediate payment or a 72-hour reservation.',
+        alt: 'Admin screen with the stalls seating plan: free, sold and held seats in different colours, two seats picked in row 7 and, alongside, the total, the subscriber’s details and the option to reserve for 72 hours.',
+      },
+      phone: {
+        caption: 'Buying from a phone, with a zoomed seating plan and the total always in view.',
+        alt: 'Phone screen showing rows 3 to 9 of the stalls, two seats marked in row 7, a key to the seat states and, at the bottom, the total and a continue button.',
+      },
+      list: {
+        caption: 'File list with search, date filters and re-entries.',
+        alt: 'Table filtered by the word “insumos” (supplies), with eight records: date, numbers, subject, destination area, re-entries, who entered each one, and buttons to re-enter, edit, delete and view the history.',
+      },
+      history: {
+        caption: 'History of a file: who changed what, and when.',
+        alt: 'History window with five events in order: creation, changes and re-entries, each with date, time, user and the old and new values.',
+      },
     },
   },
   ticket: {

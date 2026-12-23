@@ -1,0 +1,66 @@
+---
+import history from '../assets/screenshots/records-history.png';
+import list from '../assets/screenshots/records-list.png';
+import phone from '../assets/screenshots/tickets-mobile.png';
+import panel from '../assets/screenshots/tickets-panel.png';
+import { getContent } from '../data/portfolio';
+import type { CaseId } from '../data/types';
+import Shot from './Shot.astro';
+
+interface Props {
+  caseId: CaseId;
+  class?: string;
+}
+
+const { caseId, class: className } = Astro.props;
+const { screenshots } = getContent(Astro.currentLocale);
+const { images, note, enlarge } = screenshots;
+---
+
+{caseId === 'abonos' ? (
+  /* The phone overlaps the empty lower part of the panel's menu, so it hides nothing. */
+  <div class:list={['@container', className]}>
+    <div class="grid gap-x-8 gap-y-8 lg:grid-cols-[20%_minmax(0,1fr)] lg:gap-y-0">
+      <Shot
+        image={panel}
+        {...images.panel}
+        enlarge={enlarge}
+        crop={{ base: [2049, 320, 762, 1405], md: [510, 0, 2370, 1800] }}
+        wide={{ vw: 90, px: 1240 }}
+        zoom={1440}
+        class="lg:col-span-2 lg:[&_[data-label]]:ml-[calc(20%+2rem)] lg:[&>figcaption]:ml-[calc(20%+2rem)]"
+      />
+      <Shot
+        image={phone}
+        {...images.phone}
+        enlarge={enlarge}
+        wide={{ vw: 18, px: 248 }}
+        zoom={420}
+        class="relative mx-auto w-full max-w-72 lg:-mt-[27cqw] lg:max-w-none"
+      />
+      <p class="text-muted text-sm lg:mt-4 lg:self-start">{note}</p>
+    </div>
+  </div>
+) : (
+  <div class:list={['grid gap-8', className]}>
+    <Shot
+      image={list}
+      {...images.list}
+      enlarge={enlarge}
+      crop={{ base: [232, 560, 875, 1050], md: [0, 130, 2000, 1500], lg: [0, 0, 2880, 1720] }}
+      wide={{ vw: 90, px: 1240 }}
+      zoom={1440}
+    />
+    {/* Caption beside the image on desktop, unlike the first case. */}
+    <Shot
+      image={history}
+      {...images.history}
+      enlarge={enlarge}
+      note={note}
+      crop={{ base: [850, 440, 820, 905], md: [812, 246, 1254, 1306], lg: [812, 246, 1254, 1306] }}
+      wide={{ vw: 55, px: 720 }}
+      zoom={1440}
+      class="mx-auto w-full max-w-2xl lg:grid lg:max-w-none lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:items-start lg:gap-x-16 lg:[&>a]:col-start-2 lg:[&>a]:row-start-1 lg:[&>figcaption]:col-start-1 lg:[&>figcaption]:row-start-1 lg:[&>figcaption]:border-t lg:[&>figcaption]:border-line lg:[&>figcaption]:pt-4 lg:[&>figcaption]:text-base"
+    />
+  </div>
+)}

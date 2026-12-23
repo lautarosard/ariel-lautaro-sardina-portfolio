@@ -55,6 +55,7 @@ export const es: Copy = {
     result: 'El resultado',
     technical: 'Cómo está hecho',
     sideProjects: 'Otros proyectos',
+    repoLink: 'Ver código en GitHub',
   },
   caseStudies: {
     abonos: {
@@ -69,8 +70,9 @@ export const es: Copy = {
         'Con la puesta en producción, la venta y la administración van a pasar a un solo sistema, accesible desde cualquier equipo y sin depender de hardware obsoleto.',
       highlights: [
         {
-          title: 'Pagos sin salir del sitio',
-          detail: 'Mercado Pago integrado con Checkout Bricks, sin redirecciones externas.',
+          title: 'Cobros con Mercado Pago',
+          detail:
+            'Integración con Checkout Pro: el pago se completa en Mercado Pago y los datos de la tarjeta no pasan por el sistema.',
         },
         {
           title: 'Reservas que vencen solas',
@@ -119,6 +121,30 @@ export const es: Copy = {
             'Imágenes Docker empaquetadas en .tar. Concurrencia resuelta en PostgreSQL con SELECT ... FOR UPDATE.',
         },
       ],
+    },
+  },
+  screenshots: {
+    note: 'Pantallas del sistema, con datos ficticios.',
+    enlarge: 'Ampliar imagen',
+    close: 'Cerrar',
+    images: {
+      panel: {
+        caption:
+          'Panel de boletería: elección de butacas, datos del abonado y cobro inmediato o reserva de 72 horas.',
+        alt: 'Pantalla de administración con el plano de platea: butacas libres, ocupadas y reservadas en distintos colores, dos elegidas en la fila 7 y, al costado, el total, los datos del abonado y la opción de reservar por 72 horas.',
+      },
+      phone: {
+        caption: 'Compra desde el celular, con el plano ampliado y el total siempre a la vista.',
+        alt: 'Vista de celular con las filas 3 a 9 de la platea, dos butacas marcadas en la fila 7, la referencia de estados y, abajo, el total y el botón Continuar.',
+      },
+      list: {
+        caption: 'Listado de expedientes con búsqueda, filtros por fecha y reingresos.',
+        alt: 'Tabla filtrada por la palabra «insumos», con ocho registros: fecha, números, motivo, área de destino, reingresos, quién lo cargó y botones para reingresar, editar, eliminar y ver el historial.',
+      },
+      history: {
+        caption: 'Historial de un expediente: quién cambió qué, y cuándo.',
+        alt: 'Ventana de historial con cinco movimientos en orden: creación, modificaciones y reingresos, cada uno con fecha, hora, usuario y el valor anterior y el nuevo.',
+      },
     },
   },
   ticket: {

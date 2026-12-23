@@ -13,6 +13,7 @@ export type ServiceId = 'systems' | 'sales' | 'maintenance';
 export type JobId = 'freelance' | 'puerta18' | 'irsa';
 export type EducationId = 'engineering' | 'backend';
 export type StackGroupId = 'main' | 'infrastructure';
+export type ShotId = 'panel' | 'phone' | 'list' | 'history';
 export type RecordCode = 'EX-2026-00481502' | 'EX-2026-00479318' | 'EX-2025-00913077';
 
 export interface Highlight {
@@ -73,11 +74,19 @@ export interface Copy {
     result: string;
     technical: string;
     sideProjects: string;
+    repoLink: string;
   };
   caseStudies: {
     /** Replaces the default result label: this case is not in production yet. */
     abonos: CaseCopy & { resultLabel: string };
     expedientes: CaseCopy;
+  };
+  screenshots: {
+    /** Says that the data on screen is invented. */
+    note: string;
+    enlarge: string;
+    close: string;
+    images: Record<ShotId, { caption: string; alt: string }>;
   };
   ticket: {
     title: string;

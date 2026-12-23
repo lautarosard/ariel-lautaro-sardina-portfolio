@@ -4,7 +4,7 @@
  */
 import { en } from './en';
 import { es } from './es';
-import type { CaseId, Lang, RecordCode, SectionId } from './types';
+import type { CaseId, Lang, ProjectId, RecordCode, SectionId } from './types';
 
 export const languages: Record<
   Lang,
@@ -69,14 +69,20 @@ const caseList: { id: CaseId; demo: 'seat-map' | 'duplicates'; stack: string[] }
   },
 ];
 
-const projectList = [
-  { id: 'album', client: 'Fundación Puerta 18', stack: ['PWA', 'localStorage'] },
+/** `repo` adds a "view code" link. Only for repositories checked to hold no secrets. */
+const projectList: { id: ProjectId; client: string; stack: string[]; repo?: string }[] = [
+  {
+    id: 'album',
+    client: 'Fundación Puerta 18',
+    stack: ['PWA', 'localStorage'],
+    repo: 'https://github.com/Proyectos-Puerta/AlbumPuerta',
+  },
   {
     id: 'eventQueue',
     client: 'Fundación Puerta 18',
     stack: ['Node.js', 'Express', 'Redis', 'WebSockets', 'React'],
   },
-] as const;
+];
 
 const jobIds = ['freelance', 'puerta18', 'irsa'] as const;
 

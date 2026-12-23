@@ -22,17 +22,14 @@ const { a11y, lang } = getContent(Astro.currentLocale);
 </div>
 
 <script>
-  /*
-   * Keeps the section when changing language: the one on screen, or else the one
-   * in the URL, since the header is only on screen at the top of the page.
-   */
+  // Keeps the section on screen when changing language.
   const anchors = [...document.querySelectorAll<HTMLElement>('main section[id], [data-anchor]')];
 
   const currentSection = () => {
     const atEnd = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
     if (atEnd) return anchors.at(-1)?.id;
     const passed = anchors.filter((el) => el.getBoundingClientRect().top <= innerHeight * 0.4);
-    return passed.at(-1)?.id ?? location.hash.slice(1);
+    return passed.at(-1)?.id;
   };
 
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-language]')) {

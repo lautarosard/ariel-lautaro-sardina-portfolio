@@ -31,7 +31,8 @@ const ARROWS: Record<string, Direction> = {
   ArrowRight: 'right',
 };
 
-const RING_GAP = 6;
+/** Leaves a clear gap outside the outline of the selected place. */
+const RING_GAP = 11;
 
 /** Converts a mouse or touch position to viewBox units. */
 function placeAt(event: MouseEvent<SVGSVGElement>): Place | undefined {

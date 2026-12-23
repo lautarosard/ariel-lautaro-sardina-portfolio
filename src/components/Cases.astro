@@ -29,6 +29,17 @@ const { caseLabels, caseStudies, sideProjects } = getContent(Astro.currentLocale
           <div class="max-w-[68ch] text-sm leading-relaxed">
             <p>{project.summary}</p>
             <p class="text-muted mt-1">{project.stack.join(' · ')}</p>
+            {project.repo && (
+              <p>
+                <a
+                  href={project.repo}
+                  aria-label={`${caseLabels.repoLink}: ${project.title}`}
+                  class="text-link decoration-brand-soft hover:decoration-link active:bg-surface inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:decoration-2"
+                >
+                  {caseLabels.repoLink}
+                </a>
+              </p>
+            )}
           </div>
         </li>
       ))}
