@@ -13,7 +13,8 @@
     "check": "astro check",
     "test": "vitest run",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "social": "node scripts/social/render.mjs"
   },
   "dependencies": {
     "@astrojs/react": "~7.1.11",

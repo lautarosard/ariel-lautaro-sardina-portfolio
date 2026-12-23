@@ -6,6 +6,12 @@ export const es: Copy = {
     title: 'Lautaro Sardina · Sistemas web a medida en Buenos Aires',
     description:
       'Desarrollador Full-Stack. Reemplazo planillas manuales y software obsoleto por sistemas web modernos, seguros y fáciles de usar.',
+    imageAlt:
+      'Lautaro Sardina: desarrollo sistemas web a medida y automatizaciones para negocios. Al costado, parte del plano de una sala con un lugar elegido.',
+  },
+  notFound: {
+    title: 'No encontramos esta página.',
+    home: 'Ir al inicio',
   },
   profile: {
     role: 'Desarrollador Full-Stack & Consultor Técnico',

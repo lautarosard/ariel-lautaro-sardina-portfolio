@@ -9,7 +9,6 @@ export type Lang = 'es' | 'en';
 export type SectionId = 'casos' | 'servicios' | 'experiencia' | 'contacto';
 export type CaseId = 'abonos' | 'expedientes';
 export type ProjectId = 'album' | 'eventQueue';
-export type ServiceId = 'systems' | 'sales' | 'maintenance';
 export type JobId = 'freelance' | 'puerta18' | 'irsa';
 export type EducationId = 'engineering' | 'backend';
 export type StackGroupId = 'main' | 'infrastructure';
@@ -53,7 +52,8 @@ export interface DetectorCopy {
 }
 
 export interface Copy {
-  seo: { title: string; description: string };
+  seo: { title: string; description: string; imageAlt: string };
+  notFound: { title: string; home: string };
   profile: { role: string; location: string; whatsappMessage: string };
   nav: Record<SectionId, string>;
   hero: {

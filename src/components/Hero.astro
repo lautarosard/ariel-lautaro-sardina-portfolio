@@ -1,12 +1,11 @@
 ---
-import { builtSections, getContent } from '../data/portfolio';
+import { getContent } from '../data/portfolio';
 import Band from './Band.astro';
 import Button from './Button.astro';
 import CvLink from './CvLink.astro';
 import SeatMap from './demos/SeatMap';
 
 const { hero, profile, seatMap } = getContent(Astro.currentLocale);
-const showCases = builtSections.includes('casos');
 ---
 
 <Band
@@ -20,11 +19,9 @@ const showCases = builtSections.includes('casos');
     <p class="text-on-brand-muted max-w-[52ch]">{hero.lead}</p>
     <div class="flex flex-wrap gap-3">
       <Button href={profile.whatsapp}>{hero.primaryCta}</Button>
-      {showCases && (
-        <Button href="#casos" variant="secondary">
-          {hero.secondaryCta}
-        </Button>
-      )}
+      <Button href="#casos" variant="secondary">
+        {hero.secondaryCta}
+      </Button>
     </div>
     {/* Wraps only at the separator, never inside a phrase. */}
     <p class="text-on-brand-muted text-sm">

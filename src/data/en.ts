@@ -6,6 +6,12 @@ export const en: Copy = {
     title: 'Lautaro Sardina · Custom web systems and automation',
     description:
       'Full-stack developer in Buenos Aires. I replace manual spreadsheets and outdated software with modern, secure web systems that are easy to use.',
+    imageAlt:
+      'Lautaro Sardina: I build custom web systems and automation for businesses. Alongside, part of a theatre seating plan with one place selected.',
+  },
+  notFound: {
+    title: 'We couldn’t find this page.',
+    home: 'Go to the home page',
   },
   profile: {
     role: 'Full-Stack Developer & Technical Consultant',

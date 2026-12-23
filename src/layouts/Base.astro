@@ -1,15 +1,22 @@
 ---
 import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import instrumentLatin from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
-import { defaultLang, getContent, indexable, languages } from '../data/portfolio';
+import { alternateLinks, getContent, indexable, languages, socialImage } from '../data/portfolio';
 import '../styles/global.css';
 import { resolveTheme, STORAGE_KEY, themeColors } from '../styles/theme';
 
+interface Props {
+  /** The 404 page: never indexed, and with no address of its own to declare or share. */
+  notFound?: boolean;
+}
+
+const { notFound = false } = Astro.props;
 const content = getContent(Astro.currentLocale);
 const { a11y, profile, seo } = content;
+const title = notFound ? `${content.notFound.title} · ${profile.name}` : seo.title;
 const url = (path: string) => new URL(path, Astro.site).href;
 const canonical = url(content.path);
-const alternates = Object.values(languages);
+const image = url(socialImage.path(content.lang));
 
 // Runs before the first paint, so a saved or system theme never flashes. ThemeSwitch takes over later.
 const themeScript = `{
@@ -43,39 +50,51 @@ const jsonLd = JSON.stringify(person).replaceAll('<', '\\u003c');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{seo.title}</title>
+    <title>{title}</title>
     <meta name="description" content={seo.description} />
-    {!indexable && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={canonical} />
-    {alternates.map(({ htmlLang, path }) => (
-      <link rel="alternate" hreflang={htmlLang} href={url(path)} />
-    ))}
-    <link rel="alternate" hreflang="x-default" href={url(languages[defaultLang].path)} />
+    {(notFound || !indexable) && <meta name="robots" content="noindex" />}
+    {!notFound && <link rel="canonical" href={canonical} />}
+    {!notFound &&
+      alternateLinks(Astro.site!).map(({ hreflang, href }) => (
+        <link rel="alternate" hreflang={hreflang} href={href} />
+      ))}
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content={themeColors.light} media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content={themeColors.dark} media="(prefers-color-scheme: dark)" />
     <script is:inline set:html={themeScript} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content={content.openGraph} />
-    {alternates
-      .filter(({ openGraph }) => openGraph !== content.openGraph)
-      .map(({ openGraph }) => (
-        <meta property="og:locale:alternate" content={openGraph} />
-      ))}
-    <meta property="og:site_name" content={profile.name} />
-    <meta property="og:title" content={seo.title} />
-    <meta property="og:description" content={seo.description} />
-    <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={seo.title} />
-    <meta name="twitter:description" content={seo.description} />
+    {!notFound && (
+      <Fragment>
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content={content.openGraph} />
+        {Object.values(languages)
+          .filter(({ openGraph }) => openGraph !== content.openGraph)
+          .map(({ openGraph }) => (
+            <meta property="og:locale:alternate" content={openGraph} />
+          ))}
+        <meta property="og:site_name" content={profile.name} />
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content={String(socialImage.width)} />
+        <meta property="og:image:height" content={String(socialImage.height)} />
+        <meta property="og:image:alt" content={seo.imageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={seo.title} />
+        <meta name="twitter:description" content={seo.description} />
+        <meta name="twitter:image" content={image} />
+        <meta name="twitter:image:alt" content={seo.imageAlt} />
+      </Fragment>
+    )}
 
     <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={instrumentLatin} as="font" type="font/woff2" crossorigin />
 
-    <script type="application/ld+json" is:inline set:html={jsonLd} />
+    {!notFound && <script type="application/ld+json" is:inline set:html={jsonLd} />}
   </head>
   <body class="flex min-h-svh flex-col">
     <a
