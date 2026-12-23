@@ -4,7 +4,12 @@
 
 @theme static {
   --color-*: initial;
-  --color-white: #fff;
+  /* Semantic names only: stage 6 redefines some of these for the dark theme. */
+  --color-background: #fff;
+  --color-on-brand: #fff;
+  --color-on-accent: #111318;
+  --color-link: #1f3fe0;
+  --color-accent-soft: color-mix(in oklab, #d6fb41 35%, transparent);
   --color-brand: #1f3fe0;
   --color-brand-soft: #a9bbff;
   --color-brand-deep: #1531b8;
@@ -60,11 +65,11 @@
 @layer base {
   :root {
     color-scheme: light;
-    --focus-ring: var(--color-brand);
+    --focus-ring: var(--color-link);
   }
 
   body {
-    background-color: var(--color-white);
+    background-color: var(--color-background);
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: var(--text-base);
@@ -111,7 +116,7 @@
 
   ::selection {
     background-color: var(--color-accent);
-    color: var(--color-ink);
+    color: var(--color-on-accent);
   }
 
   @media (prefers-reduced-motion: reduce) {

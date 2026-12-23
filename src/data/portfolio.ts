@@ -49,6 +49,11 @@ export interface Education {
   period: string;
 }
 
+export const locale = {
+  lang: 'es-AR',
+  openGraph: 'es_AR',
+};
+
 export const profile = {
   name: 'Lautaro Sardina',
   role: 'Desarrollador Full-Stack & Consultor Técnico',

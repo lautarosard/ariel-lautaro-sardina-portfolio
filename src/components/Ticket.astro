@@ -12,12 +12,14 @@ const parts = placeName(initial, seatMap.names).split(', ');
 const qr = await toQrSvg(Astro.site!.href, {
   type: 'svg',
   margin: 0,
-  color: { dark: '#111318', light: '#0000' },
+  color: { dark: '#000000', light: '#0000' },
 });
+// The modules take the text colour of the ticket.
+const qrInline = qr.replaceAll('#000000', 'currentColor');
 ---
 
 <figure>
-  <div class="bg-accent text-ink @container grid min-h-52 grid-cols-[minmax(0,1fr)_auto] overflow-hidden rounded-2xl lg:min-h-80">
+  <div class="bg-accent text-on-accent @container grid min-h-52 grid-cols-[minmax(0,1fr)_auto] overflow-hidden rounded-2xl lg:min-h-80">
     <div class="flex flex-col justify-between gap-5 p-4 sm:p-6 lg:p-9">
       <p class="text-sm font-semibold">{ticket.title}</p>
       {/* Each part of the name stays whole; lines only break between them. */}
@@ -37,21 +39,21 @@ const qr = await toQrSvg(Astro.site!.href, {
       <p class="text-sm">{ticket.disclaimer}</p>
     </div>
 
-    <div class="border-ink/40 relative flex items-center border-l-2 border-dashed p-3 sm:p-5 lg:p-7">
+    <div class="border-on-accent/40 relative flex items-center border-l-2 border-dashed p-3 sm:p-5 lg:p-7">
       {/* Notches centred on the dashed line: -1px is the middle of the 2px border. */}
       <span
         aria-hidden="true"
-        class="absolute top-0 -left-px size-6 -translate-1/2 rounded-full bg-white"
+        class="absolute top-0 -left-px size-6 -translate-1/2 rounded-full bg-background"
       ></span>
       <span
         aria-hidden="true"
-        class="absolute top-full -left-px size-6 -translate-1/2 rounded-full bg-white"
+        class="absolute top-full -left-px size-6 -translate-1/2 rounded-full bg-background"
       ></span>
       <div
         data-ticket-qr
         aria-hidden="true"
         class="w-[clamp(5rem,27cqi,9.5rem)] [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
-        set:html={qr}
+        set:html={qrInline}
       />
     </div>
   </div>
@@ -60,7 +62,7 @@ const qr = await toQrSvg(Astro.site!.href, {
     {ticket.caption.before}
     <a
       href="#mapa"
-      class="text-brand hover:decoration-brand active:bg-surface decoration-brand-soft underline underline-offset-4 hover:decoration-2"
+      class="text-link hover:decoration-link active:bg-surface decoration-brand-soft underline underline-offset-4 hover:decoration-2"
     >
       {ticket.caption.link}
     </a>

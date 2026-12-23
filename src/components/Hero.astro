@@ -17,7 +17,7 @@ const showCases = builtSections.includes(casesHref.slice(1));
   <div class="@container flex flex-col items-start gap-4 lg:gap-5">
     <h1 class="text-[length:min(var(--text-h1),10.4cqi)]">{hero.title}</h1>
     <p class="text-on-brand-muted max-w-[52ch]">{hero.lead}</p>
-    <div class="flex flex-wrap gap-3 [--button-secondary:white]">
+    <div class="flex flex-wrap gap-3">
       <Button href={profile.whatsapp}>{hero.primaryCta}</Button>
       {showCases && (
         <Button href={casesHref} variant="secondary">

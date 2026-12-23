@@ -30,7 +30,7 @@
 }
 
 .seat-map .hovered {
-  fill: var(--color-white);
+  fill: var(--color-on-brand);
 }
 
 .seat-map .sold {
@@ -44,7 +44,7 @@
 /* An outline with a gap around the place, so it never looks like a selection. */
 .seat-map .focus-ring {
   fill: none;
-  stroke: var(--color-white);
+  stroke: var(--color-on-brand);
   stroke-width: 2.5px;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
@@ -57,7 +57,7 @@
 
 /* Flatter on wide maps. Narrow ones need the height to hold the larger label. */
 .seat-map .stage {
-  fill: var(--color-white);
+  fill: var(--color-on-brand);
   transform-box: fill-box;
   transform-origin: bottom;
 }
