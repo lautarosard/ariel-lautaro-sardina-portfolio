@@ -71,8 +71,9 @@ export const en: Copy = {
         'Once in production, sales and administration will move to a single system, available from any computer and with no dependence on obsolete hardware.',
       highlights: [
         {
-          title: 'Payments without leaving the site',
-          detail: 'Mercado Pago integrated through Checkout Bricks, with no external redirects.',
+          title: 'Payments with Mercado Pago',
+          detail:
+            'Checkout Pro integration: payment is completed on Mercado Pago, and card details never pass through the system.',
         },
         {
           title: 'Reservations that expire on their own',

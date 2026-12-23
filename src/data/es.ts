@@ -70,8 +70,9 @@ export const es: Copy = {
         'Con la puesta en producción, la venta y la administración van a pasar a un solo sistema, accesible desde cualquier equipo y sin depender de hardware obsoleto.',
       highlights: [
         {
-          title: 'Pagos sin salir del sitio',
-          detail: 'Mercado Pago integrado con Checkout Bricks, sin redirecciones externas.',
+          title: 'Cobros con Mercado Pago',
+          detail:
+            'Integración con Checkout Pro: el pago se completa en Mercado Pago y los datos de la tarjeta no pasan por el sistema.',
         },
         {
           title: 'Reservas que vencen solas',

@@ -54,3 +54,9 @@ Fecha: 2026-12-23. Rama: `stage-7-screenshots`.
 - EventQueue: resolver lo informado y volver a revisar antes de enlazar. Pasar la URL del álbum.
 - El panel muestra precios y el plano de la sala: confirmar que el teatro está de acuerdo si todavía no son públicos.
 - Etapa 8: QA final, imagen de Open Graph, quitar `noindex` y lanzamiento.
+
+## Corrección de contenido posterior (aprobada)
+
+- El sistema del teatro usa Mercado Pago Checkout Pro, no Checkout Bricks. Cambió el primer destacado técnico del caso de abonos, en los dos idiomas. Los archivos privados de contexto todavía dicen Bricks: vale la corrección.
+- `format:check`, `check` (0 errores), `test` (43/43) y `build`: OK. En código y `dist` (HTML, JS y CSS) no quedan menciones a Bricks ni a pagos sin redirección. Texto revisado a 360, 768, 1280 y 1920 px, sin scroll horizontal.
+- **Pendiente:** el PDF del CV publicado todavía menciona Checkout Bricks. Hay que regenerarlo antes del lanzamiento.
