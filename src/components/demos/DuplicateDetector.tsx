@@ -18,8 +18,8 @@ const statusFor = (value: string) => {
 };
 
 const statusStyles = {
-  duplicate: 'border-accent bg-accent',
-  new: 'border-ink bg-white',
+  duplicate: 'border-accent bg-accent text-on-accent',
+  new: 'border-ink bg-background',
   incomplete: 'border-line bg-surface',
 };
 
@@ -43,14 +43,7 @@ export default function DuplicateDetector() {
   };
 
   return (
-    <form
-      // Enter announces at once instead of waiting for the typing pause.
-      onSubmit={(event) => {
-        event.preventDefault();
-        setAnnouncement(message);
-      }}
-      className="rounded-2xl border border-line p-4 sm:p-7"
-    >
+    <div className="rounded-2xl border border-line p-4 sm:p-7">
       <label htmlFor="file-number" className="font-semibold">
         {copy.label}
       </label>
@@ -63,7 +56,12 @@ export default function DuplicateDetector() {
         autoCapitalize="characters"
         spellCheck={false}
         onChange={(event) => enter(event.target.value)}
-        className="mt-2 min-h-12 w-full rounded-md border-2 border-muted bg-white px-3.5 text-base transition-colors duration-200 hover:border-ink"
+        // No <form>: without JavaScript, Enter must not reload the page.
+        onKeyDown={(event) => {
+          // Announces at once instead of waiting for the typing pause.
+          if (event.key === 'Enter') setAnnouncement(message);
+        }}
+        className="mt-2 min-h-12 w-full rounded-md border-2 border-muted bg-background px-3.5 text-base transition-colors duration-200 hover:border-ink"
       />
 
       <div className="mt-2.5 flex flex-wrap gap-2">
@@ -76,7 +74,7 @@ export default function DuplicateDetector() {
               setAnnouncement(statusFor(example).message);
               setTouched(false);
             }}
-            className="min-h-11 cursor-pointer rounded-md border border-line bg-surface px-3 text-sm transition-colors duration-200 hover:border-brand hover:text-brand active:bg-line"
+            className="min-h-11 cursor-pointer rounded-md border border-line bg-surface px-3 text-sm transition-colors duration-200 hover:border-link hover:text-link active:bg-line"
           >
             {example}
           </button>
@@ -109,7 +107,7 @@ export default function DuplicateDetector() {
             <li
               key={record.code}
               aria-current={match ? 'true' : undefined}
-              className={`flex justify-between gap-3 border-l-4 px-2.5 py-2.5 text-sm transition-colors duration-200 ${match ? 'border-l-ink bg-accent/35' : 'border-l-transparent'}`}
+              className={`flex justify-between gap-3 border-l-4 px-2.5 py-2.5 text-sm transition-colors duration-200 ${match ? 'border-l-ink bg-accent-soft' : 'border-l-transparent'}`}
             >
               <span>
                 <span className="block font-semibold">{record.code}</span>
@@ -120,6 +118,6 @@ export default function DuplicateDetector() {
           );
         })}
       </ul>
-    </form>
+    </div>
   );
 }

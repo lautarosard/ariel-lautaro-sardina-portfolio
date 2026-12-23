@@ -1,6 +1,7 @@
 ---
 import { caseLabels, duplicateDetector, type CaseStudy } from '../data/portfolio';
 import DuplicateDetector from './demos/DuplicateDetector';
+import TagList from './TagList.astro';
 import Ticket from './Ticket.astro';
 
 interface Props {
@@ -60,17 +61,6 @@ const titleId = `case-${study.id}`;
         </li>
       ))}
     </ul>
-    <ul class="border-line mt-6 flex flex-wrap gap-x-5 border-t pt-4">
-      {study.stack.map((item, i) => (
-        <li class="font-medium">
-          {item}
-          {i < study.stack.length - 1 && (
-            <span aria-hidden="true" class="text-muted absolute pl-1.5">
-              ·
-            </span>
-          )}
-        </li>
-      ))}
-    </ul>
+    <TagList items={study.stack} class="border-line mt-6 border-t pt-4" />
   </div>
 </article>

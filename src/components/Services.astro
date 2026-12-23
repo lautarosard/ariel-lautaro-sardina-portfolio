@@ -1,0 +1,30 @@
+---
+import { services, servicesHeading } from '../data/portfolio';
+import Band from './Band.astro';
+---
+
+<Band tone="surface" id="servicios">
+  <h2>{servicesHeading}</h2>
+
+  {/* Subgrid keeps titles, texts and links level across the three columns. */}
+  <ul class="mt-8 grid gap-y-10 lg:mt-12 lg:grid-cols-3 lg:gap-x-8 xl:gap-x-12">
+    {services.map(({ title, description, example }) => (
+      <li class="border-ink grid content-start gap-y-3 border-t-2 pt-5 md:grid-cols-[2fr_3fr] md:gap-x-8 lg:row-span-3 lg:grid-cols-1 lg:grid-rows-subgrid">
+        <h3 class="text-[length:clamp(1.5rem,1.304rem+0.87vw,2rem)] md:row-span-2 lg:row-span-1">
+          {title}
+        </h3>
+        <p class="max-w-[48ch]">{description}</p>
+        {example && (
+          <p class="md:col-start-2 lg:col-start-1">
+            <a
+              href={example.href}
+              class="text-link decoration-brand-soft hover:decoration-link active:bg-background inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:decoration-2"
+            >
+              {example.label}
+            </a>
+          </p>
+        )}
+      </li>
+    ))}
+  </ul>
+</Band>

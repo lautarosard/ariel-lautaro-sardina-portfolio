@@ -1,0 +1,106 @@
+---
+import { contact, profile } from '../data/portfolio';
+import Band from './Band.astro';
+import Button from './Button.astro';
+
+const channels = [
+  { href: `mailto:${profile.email}`, label: profile.email, isEmail: true },
+  { href: `tel:${profile.phone.replace(/[^+\d]/g, '')}`, label: profile.phone },
+  { href: profile.linkedin, label: contact.linkedinLabel },
+  { href: profile.github, label: contact.githubLabel },
+];
+---
+
+<Band
+  tone="brand"
+  id="contacto"
+  class="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-end pb-10! lg:pb-16!"
+>
+  <div>
+    <h2 class="max-w-[20ch]">{contact.heading}</h2>
+    <p class="text-on-brand-muted mt-4 max-w-[52ch]">{contact.lead}</p>
+
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <Button href={profile.whatsapp}>{contact.whatsappCta}</Button>
+      {/* Stays hidden without JavaScript, where it could not copy anything. */}
+      <button
+        type="button"
+        hidden
+        data-copy-email={profile.email}
+        class="hover:bg-on-brand/10 active:bg-on-brand/20 inline-grid min-h-12 cursor-pointer place-items-center rounded-md border-2 border-current px-6 py-3 font-semibold transition duration-200 [&[hidden]]:hidden hover:-translate-y-0.5 active:translate-y-0"
+      >
+        {/* Both labels share one cell, so the button never changes width. */}
+        <span data-idle class="col-start-1 row-start-1">
+          {contact.copyEmailCta}
+        </span>
+        <span data-done class="invisible col-start-1 row-start-1">
+          {contact.copiedMessage}
+        </span>
+      </button>
+    </div>
+    <p
+      aria-live="polite"
+      data-copy-status
+      data-copied={contact.copiedMessage}
+      data-failed={contact.copyFailedMessage}
+      class="sr-only mt-3"
+    ></p>
+  </div>
+
+  <ul class="divide-brand-soft/40 border-brand-soft/40 divide-y border-y">
+    {channels.map(({ href, label, isEmail }) => (
+      <li>
+        <a
+          href={href}
+          class="decoration-brand-soft hover:decoration-on-brand active:bg-brand-deep flex min-h-14 items-center text-xl wrap-anywhere underline underline-offset-4 hover:decoration-2"
+        >
+          <span data-email={isEmail ? '' : undefined}>{label}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Band>
+
+<script>
+  /** How long the button confirms before returning to its label. */
+  const CONFIRMATION_MS = 2500;
+
+  const button = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  const email = document.querySelector('[data-email]');
+
+  if (button && status && email) {
+    let timer: number | undefined;
+
+    const show = (copied: boolean) => {
+      button.querySelector('[data-idle]')?.classList.toggle('invisible', copied);
+      button.querySelector('[data-done]')?.classList.toggle('invisible', !copied);
+    };
+
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      window.clearTimeout(timer);
+      status.textContent = '';
+      let copied = true;
+      try {
+        // Throws when the API is missing or permission is denied.
+        await navigator.clipboard.writeText(button.dataset.copyEmail ?? '');
+      } catch {
+        copied = false;
+      }
+
+      show(copied);
+      // A failure is shown on screen too, next to the selected address.
+      status.classList.toggle('sr-only', copied);
+      status.textContent = (copied ? status.dataset.copied : status.dataset.failed) ?? '';
+      if (copied) {
+        timer = window.setTimeout(() => {
+          show(false);
+          status.textContent = '';
+        }, CONFIRMATION_MS);
+      } else {
+        window.getSelection()?.selectAllChildren(email);
+      }
+    });
+  }
+</script>

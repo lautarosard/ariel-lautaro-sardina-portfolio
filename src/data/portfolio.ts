@@ -34,6 +34,8 @@ export interface SideProject {
 export interface Service {
   title: string;
   description: string;
+  /** The case that proves the service. */
+  example?: { label: string; href: string };
 }
 
 export interface Job {
@@ -48,6 +50,11 @@ export interface Education {
   school: string;
   period: string;
 }
+
+export const locale = {
+  lang: 'es-AR',
+  openGraph: 'es_AR',
+};
 
 export const profile = {
   name: 'Lautaro Sardina',
@@ -80,7 +87,7 @@ export const nav = [
 ];
 
 /** Sections already on the page. Nav links and buttons that point to one appear once it is listed. */
-export const builtSections: string[] = ['casos'];
+export const builtSections: string[] = ['casos', 'servicios', 'experiencia', 'contacto'];
 
 export const hero = {
   availability: 'Disponible para proyectos freelance · Buenos Aires, Argentina',
@@ -213,11 +220,13 @@ export const services: Service[] = [
     title: 'Sistemas internos a medida',
     description:
       'Reemplazo planillas de Excel complejas y software viejo por aplicaciones web rápidas, con usuarios, permisos y respaldos automáticos.',
+    example: { label: 'Ver ejemplo: gestión de expedientes', href: '#expedientes' },
   },
   {
     title: 'Ventas, pagos y reservas online',
     description:
       'Plataformas adaptadas a celulares, con Mercado Pago integrado, gestión de cupos o stock y paneles de administración claros.',
+    example: { label: 'Ver ejemplo: abonos para un teatro', href: '#abonos' },
   },
   {
     title: 'Mantenimiento evolutivo y soporte',
@@ -307,6 +316,9 @@ export const contact = {
   whatsappCta: 'Escribirme por WhatsApp',
   copyEmailCta: 'Copiar email',
   copiedMessage: 'Email copiado',
+  copyFailedMessage: 'No se pudo copiar. El email quedó seleccionado.',
+  linkedinLabel: 'LinkedIn',
+  githubLabel: 'GitHub',
 };
 
 export const a11y = {

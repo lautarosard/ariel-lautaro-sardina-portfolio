@@ -1,7 +1,7 @@
 ---
 /** Full-width colour band with the shared content column inside. */
 interface Props {
-  tone?: 'white' | 'surface' | 'brand';
+  tone?: 'background' | 'surface' | 'brand';
   as?: 'section' | 'div' | 'header' | 'footer';
   id?: string;
   /** Classes for the inner content column. */
@@ -10,12 +10,13 @@ interface Props {
   bandClass?: string;
 }
 
-const { tone = 'white', as: Tag = 'section', id, class: className, bandClass } = Astro.props;
+const { tone = 'background', as: Tag = 'section', id, class: className, bandClass } = Astro.props;
 
 const tones = {
-  white: 'bg-white text-ink [--button-secondary:var(--color-brand)]',
-  surface: 'bg-surface text-ink [--button-secondary:var(--color-brand)]',
-  brand: 'bg-brand text-white [--button-secondary:white] [--focus-ring:white]',
+  background: 'bg-background text-ink [--button-secondary:var(--color-link)]',
+  surface: 'bg-surface text-ink [--button-secondary:var(--color-link)]',
+  brand:
+    'bg-brand text-on-brand [--button-secondary:var(--color-on-brand)] [--focus-ring:var(--color-on-brand)]',
 };
 ---
 
