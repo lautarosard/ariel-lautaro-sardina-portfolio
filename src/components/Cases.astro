@@ -9,7 +9,7 @@ import CaseStudy from './CaseStudy.astro';
 
   <div class="divide-ink mt-8 divide-y-2 lg:mt-12">
     {caseStudies.map((study) => (
-      <div class="py-12 first:pt-0 lg:py-16">
+      <div id={study.id} class="scroll-mt-4 py-12 first:pt-0 lg:py-16">
         <CaseStudy study={study} />
       </div>
     ))}
