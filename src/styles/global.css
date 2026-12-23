@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Placeholder: la paleta se define en la etapa 2. */
+  --color-placeholder: oklch(0.45 0.18 260);
+}
