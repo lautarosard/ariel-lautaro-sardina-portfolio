@@ -9,24 +9,22 @@ import {
   VIEW_BOX,
   type Place,
 } from './seatGeometry';
+import { SELECT_EVENT } from './seatEvents';
 import {
   fill,
   moveFocus,
   nearestPlace,
+  placeName,
   selectPlace,
   type Direction,
   type Selection,
 } from './seatLogic';
 
-/** Fired on window with `{ name }` when a place is selected. */
-export const SELECT_EVENT = 'seatmap:select';
-
 const places = buildPlaces();
 const placeById = new Map(places.map((place) => [place.id, place]));
 const getPlace = (id: string) => placeById.get(id) as Place;
 
-const nameOf = (place: Place) =>
-  fill(seatMap.names[place.section], { row: place.row, number: place.number });
+const nameOf = (place: Place) => placeName(place, seatMap.names);
 
 const ARROWS: Record<string, Direction> = {
   ArrowUp: 'up',
