@@ -1,0 +1,76 @@
+---
+import { getContent } from '../data/portfolio';
+
+const { screenshots } = getContent(Astro.currentLocale);
+---
+
+{/* One dialog for every screenshot. Without JavaScript the links open the image instead. */}
+<dialog
+  data-lightbox
+  class="bg-background text-ink border-line backdrop:bg-backdrop m-auto max-h-[92dvh] w-[min(96vw,1488px)] max-w-none flex-col rounded-md border p-0 open:flex"
+>
+  <div class="border-line flex items-center justify-between gap-4 border-b px-4 py-2">
+    <p data-lightbox-caption class="text-sm"></p>
+    <button
+      type="button"
+      data-lightbox-close
+      class="border-muted hover:border-link hover:text-link active:bg-line min-h-11 shrink-0 cursor-pointer rounded-md border px-4 font-semibold transition-colors duration-200"
+    >
+      {screenshots.close}
+    </button>
+  </div>
+  {/* Focusable, so the arrow keys can pan the image. */}
+  <div data-lightbox-scroll tabindex="0" class="min-h-0 flex-1 overflow-auto overscroll-contain">
+    <img
+      data-lightbox-image
+      alt=""
+      class="mx-auto block h-auto w-(--zoom) max-w-none lg:max-w-full"
+    />
+  </div>
+</dialog>
+
+<style is:global>
+  html:has([data-lightbox][open]) {
+    /* Keeps the scrollbar space, so the page does not reflow behind the dialog. */
+    scrollbar-gutter: stable;
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  const image = dialog?.querySelector<HTMLImageElement>('[data-lightbox-image]');
+  const caption = dialog?.querySelector('[data-lightbox-caption]');
+  const scroller = dialog?.querySelector('[data-lightbox-scroll]');
+  let opener: HTMLAnchorElement | undefined;
+
+  if (dialog && image && caption && scroller) {
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-enlarge]')) {
+      link.addEventListener('click', (event) => {
+        // Modified clicks keep opening the image in a new tab.
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        opener = link;
+        const { alt = '', caption: text = '', width, height, zoom } = link.dataset;
+        image.removeAttribute('src');
+        image.width = Number(width);
+        image.height = Number(height);
+        image.alt = alt;
+        image.style.setProperty('--zoom', `${zoom}px`);
+        image.src = link.href;
+        caption.textContent = text;
+        dialog.setAttribute('aria-label', text);
+        dialog.showModal();
+        scroller.scrollTo(0, 0);
+      });
+    }
+
+    dialog.querySelector('[data-lightbox-close]')?.addEventListener('click', () => dialog.close());
+    // Only the backdrop reports the dialog itself as the target.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    // Some browsers do not focus a clicked link, so the return is explicit.
+    dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+  }
+</script>
