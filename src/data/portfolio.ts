@@ -17,6 +17,8 @@ export interface CaseStudy {
   problem: string;
   solution: string;
   result: string;
+  /** Replaces the default "El resultado" label (caseLabels.result) for this case. */
+  resultLabel?: string;
   highlights: Highlight[];
   stack: string[];
 }
@@ -77,6 +79,9 @@ export const nav = [
   { label: 'Contacto', href: '#contacto' },
 ];
 
+/** Sections already on the page. Nav links and buttons that point to one appear once it is listed. */
+export const builtSections: string[] = [];
+
 export const hero = {
   availability: 'Disponible para proyectos freelance · Buenos Aires, Argentina',
   title: 'Desarrollo sistemas web a medida y automatizaciones para negocios.',
@@ -101,13 +106,14 @@ export const caseStudies: CaseStudy[] = [
     demo: 'seat-map',
     title: 'Venta y gestión de abonos para un teatro',
     client: 'Asociación Civil Juventus Lyrica, Teatro Avenida (CABA)',
-    status: 'Fase 1 finalizada y entregada, diciembre de 2026',
+    status: 'Desarrollo terminado, puesta en producción en curso',
     problem:
-      'La venta anual de abonos dependía de un software de escritorio de 1999, atado a una sola PC. No había pagos online ni registro de qué usuario hacía cada cosa, y los pasos manuales se prestaban a errores.',
+      'La venta anual de abonos depende de un software de escritorio de 1999, atado a una sola PC. No hay pagos online ni registro de qué usuario hace cada cosa, y los pasos manuales se prestan a errores.',
     solution:
       'Una plataforma web para la temporada 2027: tienda pública pensada para el celular y para mayores de 60 años, mapa de la sala, renovación con el DNI, cobro con tarjeta, Mercado Pago o transferencia, entradas con QR y un panel de boletería.',
     result:
-      'Venta y administración quedan en un solo sistema, accesible desde cualquier equipo y sin depender de hardware obsoleto.',
+      'Con la puesta en producción, la venta y la administración van a pasar a un solo sistema, accesible desde cualquier equipo y sin depender de hardware obsoleto.',
+    resultLabel: 'Qué va a cambiar',
     highlights: [
       {
         title: 'Pagos sin salir del sitio',
@@ -305,4 +311,27 @@ export const contact = {
 
 export const a11y = {
   skipLink: 'Saltar al contenido',
+};
+
+export const seatMap = {
+  label: 'Mapa de la sala. Movete con las flechas y elegí con Enter.',
+  stage: 'Escenario',
+  caption:
+    'Probá elegir otro lugar. Versión esquemática del mapa de sala que desarrollé para un teatro, con ocupación ficticia.',
+  names: {
+    stalls: 'Platea, fila {row}, butaca {number}',
+    box: 'Palco {number}',
+    upper: 'Tertulia, fila {row}, butaca {number}',
+  },
+  messages: {
+    boxSelected: '{name}: bloqueado entero, nadie más puede comprarlo.',
+    seatSelected: '{name}: reservada para vos.',
+    sold: '{name}: ya está vendido. Elegí otro.',
+  },
+  /** Spoken while moving with the keyboard, so the state never depends on colour. */
+  focusStates: {
+    free: '{name}. Lugar libre.',
+    sold: '{name}. Lugar vendido.',
+    selected: '{name}. Lugar elegido.',
+  },
 };

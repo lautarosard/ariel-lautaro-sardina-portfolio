@@ -96,9 +96,8 @@
     line-height: var(--text-h3--line-height);
   }
 
-  /* Below 360px long Spanish words no longer fit at the minimum heading size. */
+  /* Below 360px long Spanish words may not fit at the minimum heading size. */
   @media (width < 360px) {
-    h1,
     h2,
     h3 {
       hyphens: auto;

@@ -1,0 +1,110 @@
+.seat-map {
+  container-type: inline-size;
+}
+
+.seat-map-surface {
+  border-radius: 0.5rem;
+}
+
+.seat-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.seat-map svg[data-pointing] {
+  cursor: pointer;
+}
+
+.seat-map .free,
+.seat-map .sold,
+.seat-map .selected {
+  transition: fill 150ms;
+}
+
+.seat-map .free {
+  fill: var(--color-brand-soft);
+}
+
+.seat-map .hovered {
+  fill: var(--color-white);
+}
+
+.seat-map .sold {
+  fill: var(--color-brand-deep);
+}
+
+.seat-map .selected {
+  fill: var(--color-accent);
+}
+
+/* An outline with a gap around the place, so it never looks like a selection. */
+.seat-map .focus-ring {
+  fill: none;
+  stroke: var(--color-white);
+  stroke-width: 2.5px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.seat-map-surface:focus-visible .focus-ring {
+  opacity: 1;
+}
+
+/* Flatter on wide maps. Narrow ones need the height to hold the larger label. */
+.seat-map .stage {
+  fill: var(--color-white);
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+@container (width >= 440px) {
+  .seat-map .stage {
+    transform: scaleY(0.72);
+  }
+}
+
+/*
+ * The label is drawn in viewBox units, which shrink with the map.
+ * Each step keeps it at 14px or more on screen.
+ */
+.seat-map .stage-label {
+  fill: var(--color-brand);
+  font-weight: 600;
+  font-size: 20px;
+}
+
+@container (width < 560px) {
+  .seat-map .stage-label {
+    font-size: 25px;
+  }
+}
+
+@container (width < 440px) {
+  .seat-map .stage-label {
+    font-size: 34px;
+  }
+}
+
+@container (width < 330px) {
+  .seat-map .stage-label {
+    font-size: 39px;
+  }
+}
+
+/* Room for the longest message is reserved, so a new one never shifts the page. */
+.seat-map-status {
+  min-height: 2lh;
+  margin-block: 0.5rem 0.25rem;
+  font-weight: 600;
+}
+
+@container (width >= 500px) {
+  .seat-map-status {
+    min-height: 1lh;
+  }
+}

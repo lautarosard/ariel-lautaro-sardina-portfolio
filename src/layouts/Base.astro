@@ -53,15 +53,17 @@ const jsonLd = JSON.stringify(person).replaceAll('<', '\\u003c');
 
     <script type="application/ld+json" is:inline set:html={jsonLd} />
   </head>
-  <body>
+  <body class="flex min-h-svh flex-col">
     <a
       href="#contenido"
       class="bg-ink sr-only text-white [--focus-ring:white] rounded-md font-semibold focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-3"
     >
       {a11y.skipLink}
     </a>
-    <main id="contenido" tabindex="-1">
+    <slot name="header" />
+    <main id="contenido" tabindex="-1" class="flex flex-1 flex-col">
       <slot />
     </main>
+    <slot name="footer" />
   </body>
 </html>

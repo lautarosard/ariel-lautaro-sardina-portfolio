@@ -4,6 +4,7 @@ CLAUDE.md
 # De docs/ solo se versionan los logs de etapa
 /docs/*
 !/docs/logs/
+docs/references/
 
 # Contexto privado
 contexto-portfolio-cli.md
