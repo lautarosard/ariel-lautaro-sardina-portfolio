@@ -37,8 +37,16 @@
   fill: var(--color-brand-deep);
 }
 
+/*
+ * The outline sets the selection apart without relying on hue. Drawn behind the fill, half of it
+ * shows: it hugs the place, unlike the focus ring, which keeps a gap.
+ */
 .seat-map .selected {
   fill: var(--color-accent);
+  stroke: var(--color-on-brand);
+  stroke-width: 4.5px;
+  paint-order: stroke;
+  vector-effect: non-scaling-stroke;
 }
 
 /* An outline with a gap around the place, so it never looks like a selection. */
