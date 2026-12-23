@@ -1,0 +1,23 @@
+---
+import { hasCv } from '../data/cv';
+import { hero, profile } from '../data/portfolio';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+{hasCv && (
+  <a
+    href={profile.cv}
+    download
+    class:list={[
+      'inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:decoration-2',
+      className,
+    ]}
+  >
+    {hero.cvCta}
+  </a>
+)}

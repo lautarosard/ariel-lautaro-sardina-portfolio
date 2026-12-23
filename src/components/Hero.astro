@@ -2,6 +2,7 @@
 import { builtSections, hero, profile, seatMap } from '../data/portfolio';
 import Band from './Band.astro';
 import Button from './Button.astro';
+import CvLink from './CvLink.astro';
 import SeatMap from './demos/SeatMap';
 
 const casesHref = '#casos';
@@ -34,6 +35,7 @@ const showCases = builtSections.includes(casesHref.slice(1));
         </>
       ))}
     </p>
+    <CvLink class="-mt-2" />
   </div>
 
   <div id="mapa" class="mx-auto w-full max-w-[680px] scroll-mt-4">
