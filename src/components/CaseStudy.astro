@@ -1,19 +1,20 @@
 ---
-import { caseLabels, duplicateDetector, type CaseStudy } from '../data/portfolio';
+import { getContent, type CaseStudyContent } from '../data/portfolio';
 import DuplicateDetector from './demos/DuplicateDetector';
 import TagList from './TagList.astro';
 import Ticket from './Ticket.astro';
 
 interface Props {
-  study: CaseStudy;
+  study: CaseStudyContent;
 }
 
 const { study } = Astro.props;
+const { caseLabels, duplicateDetector } = getContent(Astro.currentLocale);
 
 const story = [
   { term: caseLabels.problem, detail: study.problem },
   { term: caseLabels.solution, detail: study.solution },
-  { term: study.resultLabel ?? caseLabels.result, detail: study.result },
+  { term: study.resultLabel, detail: study.result },
 ];
 const titleId = `case-${study.id}`;
 ---
@@ -45,7 +46,7 @@ const titleId = `case-${study.id}`;
       <Ticket />
     ) : (
       <>
-        <DuplicateDetector client:visible />
+        <DuplicateDetector client:visible copy={duplicateDetector} />
         <p class="text-muted mt-3 text-sm">{duplicateDetector.caption}</p>
       </>
     )}

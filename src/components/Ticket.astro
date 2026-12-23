@@ -1,8 +1,11 @@
 ---
 import { toString as toQrSvg } from 'qrcode';
-import { seatMap, ticket } from '../data/portfolio';
+import { getContent } from '../data/portfolio';
 import { buildPlaces, INITIAL_PLACE_ID, type Place } from './demos/seatGeometry';
 import { placeName } from './demos/seatLogic';
+
+const { seatMap, ticket } = getContent(Astro.currentLocale);
+const [before, after] = ticket.caption.split('{map}');
 
 // Built from the same data as the map, so the default ticket matches its initial selection.
 const initial = buildPlaces().find((place) => place.id === INITIAL_PLACE_ID) as Place;
@@ -59,14 +62,14 @@ const qrInline = qr.replaceAll('#000000', 'currentColor');
   </div>
 
   <figcaption class="text-muted mt-3 text-sm">
-    {ticket.caption.before}
+    {before}
     <a
       href="#mapa"
       class="text-link hover:decoration-link active:bg-surface decoration-brand-soft py-3.5 underline underline-offset-4 hover:decoration-2"
     >
-      {ticket.caption.link}
+      {ticket.captionLink}
     </a>
-    {ticket.caption.after}
+    {after}
   </figcaption>
 </figure>
 

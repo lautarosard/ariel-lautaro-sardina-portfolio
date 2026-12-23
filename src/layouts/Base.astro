@@ -1,11 +1,26 @@
 ---
 import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import instrumentLatin from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
-import { a11y, locale, profile, seo } from '../data/portfolio';
+import { defaultLang, getContent, indexable, languages } from '../data/portfolio';
 import '../styles/global.css';
-import { themeColor } from '../styles/theme';
+import { resolveTheme, STORAGE_KEY, themeColors } from '../styles/theme';
 
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const content = getContent(Astro.currentLocale);
+const { a11y, profile, seo } = content;
+const url = (path: string) => new URL(path, Astro.site).href;
+const canonical = url(content.path);
+const alternates = Object.values(languages);
+
+// Runs before the first paint, so a saved or system theme never flashes. ThemeSwitch takes over later.
+const themeScript = `{
+  const resolve = ${resolveTheme.toString()};
+  let saved = null;
+  try { saved = localStorage.getItem('${STORAGE_KEY}'); } catch {}
+  const theme = resolve(saved, matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = theme;
+  const color = ${JSON.stringify(themeColors)}[theme];
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = color;
+}`;
 
 const person = {
   '@context': 'https://schema.org',
@@ -24,20 +39,31 @@ const jsonLd = JSON.stringify(person).replaceAll('<', '\\u003c');
 ---
 
 <!doctype html>
-<html lang={locale.lang}>
+<html lang={content.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
-    {!seo.indexable && <meta name="robots" content="noindex" />}
+    {!indexable && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content={themeColor} />
-    <meta name="color-scheme" content="light" />
+    {alternates.map(({ htmlLang, path }) => (
+      <link rel="alternate" hreflang={htmlLang} href={url(path)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={url(languages[defaultLang].path)} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content={themeColors.light} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={themeColors.dark} media="(prefers-color-scheme: dark)" />
+    <script is:inline set:html={themeScript} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content={locale.openGraph} />
+    <meta property="og:locale" content={content.openGraph} />
+    {alternates
+      .filter(({ openGraph }) => openGraph !== content.openGraph)
+      .map(({ openGraph }) => (
+        <meta property="og:locale:alternate" content={openGraph} />
+      ))}
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:title" content={seo.title} />
     <meta property="og:description" content={seo.description} />

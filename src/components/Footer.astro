@@ -1,6 +1,8 @@
 ---
-import { profile } from '../data/portfolio';
+import { getContent } from '../data/portfolio';
 import Band from './Band.astro';
+
+const { profile } = getContent(Astro.currentLocale);
 ---
 
 <Band as="footer" tone="brand" class="[--spacing-band:1.25rem]">

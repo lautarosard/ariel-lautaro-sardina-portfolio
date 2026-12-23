@@ -1,23 +1,26 @@
 ---
-import { hasCv } from '../data/cv';
-import { hero, profile } from '../data/portfolio';
+import { cvFor } from '../data/cv';
+import { getContent } from '../data/portfolio';
 
 interface Props {
   class?: string;
 }
 
 const { class: className } = Astro.props;
+const { hero, lang } = getContent(Astro.currentLocale);
+const cv = cvFor(lang);
 ---
 
-{hasCv && (
+{cv && (
   <a
-    href={profile.cv}
+    href={cv.href}
+    hreflang={cv.lang === lang ? undefined : cv.lang}
     download
     class:list={[
       'inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:decoration-2',
       className,
     ]}
   >
-    {hero.cvCta}
+    {cv.lang === lang ? hero.cvCta : hero.cvCtaSpanishOnly}
   </a>
 )}

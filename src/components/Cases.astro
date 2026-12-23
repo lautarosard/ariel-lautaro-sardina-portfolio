@@ -1,15 +1,17 @@
 ---
-import { caseLabels, caseStudies, sideProjects } from '../data/portfolio';
+import { getContent } from '../data/portfolio';
 import Band from './Band.astro';
 import CaseStudy from './CaseStudy.astro';
+
+const { caseLabels, caseStudies, sideProjects } = getContent(Astro.currentLocale);
 ---
 
 <Band id="casos">
   <h2>{caseLabels.heading}</h2>
 
-  <div class="divide-ink mt-8 divide-y-2 lg:mt-12">
+  <div class="divide-rule mt-8 divide-y-2 lg:mt-12">
     {caseStudies.map((study) => (
-      <div id={study.id} class="scroll-mt-4 py-12 first:pt-0 lg:py-16">
+      <div id={study.id} data-anchor class="scroll-mt-4 py-12 first:pt-0 lg:py-16">
         <CaseStudy study={study} />
       </div>
     ))}

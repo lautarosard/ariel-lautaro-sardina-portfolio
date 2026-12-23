@@ -1,12 +1,14 @@
 import { Fragment, useEffect, useState } from 'react';
-import { duplicateDetector as copy } from '../../data/portfolio';
+import type { Content } from '../../data/portfolio';
 import { checkEntry } from './duplicates';
 import { fill } from './seatLogic';
 
 /** How long typing has to pause before screen readers hear the status. */
 const ANNOUNCE_DELAY = 800;
 
-const statusFor = (value: string) => {
+type Copy = Content['duplicateDetector'];
+
+const statusFor = (value: string, copy: Copy) => {
   const check = checkEntry(value, copy.records);
   const message =
     check.status === 'duplicate'
@@ -23,12 +25,12 @@ const statusStyles = {
   incomplete: 'border-line bg-surface',
 };
 
-export default function DuplicateDetector() {
+export default function DuplicateDetector({ copy }: { copy: Copy }) {
   const [value, setValue] = useState(copy.initialValue);
   const [announcement, setAnnouncement] = useState('');
   // Stays false until the visitor acts, so nothing is announced on load.
   const [touched, setTouched] = useState(false);
-  const { check, message } = statusFor(value);
+  const { check, message } = statusFor(value, copy);
 
   useEffect(() => {
     if (!touched) return;
@@ -71,7 +73,7 @@ export default function DuplicateDetector() {
             type="button"
             onClick={() => {
               enter(example);
-              setAnnouncement(statusFor(example).message);
+              setAnnouncement(statusFor(example, copy).message);
               setTouched(false);
             }}
             className="min-h-11 cursor-pointer rounded-md border border-line bg-surface px-3 text-sm transition-colors duration-200 hover:border-link hover:text-link active:bg-line"

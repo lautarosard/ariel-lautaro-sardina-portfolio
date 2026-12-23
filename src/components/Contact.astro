@@ -1,13 +1,15 @@
 ---
-import { contact, profile } from '../data/portfolio';
+import { getContent } from '../data/portfolio';
 import Band from './Band.astro';
 import Button from './Button.astro';
+
+const { contact, profile } = getContent(Astro.currentLocale);
 
 const channels = [
   { href: `mailto:${profile.email}`, label: profile.email, isEmail: true },
   { href: `tel:${profile.phone.replace(/[^+\d]/g, '')}`, label: profile.phone },
-  { href: profile.linkedin, label: contact.linkedinLabel },
-  { href: profile.github, label: contact.githubLabel },
+  { href: profile.linkedin, label: profile.linkedinLabel },
+  { href: profile.github, label: profile.githubLabel },
 ];
 ---
 
@@ -18,7 +20,7 @@ const channels = [
 >
   <div>
     <h2 class="max-w-[20ch]">{contact.heading}</h2>
-    <p class="text-on-brand-muted mt-4 max-w-[52ch]">{contact.lead}</p>
+    <p class="text-on-brand-muted mt-4 max-w-[52ch] text-pretty">{contact.lead}</p>
 
     <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
       <Button href={profile.whatsapp}>{contact.whatsappCta}</Button>
