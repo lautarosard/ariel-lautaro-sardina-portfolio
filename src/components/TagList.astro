@@ -1,0 +1,22 @@
+---
+/** Inline list whose separators hang after each item, so none starts or floats on a wrapped line. */
+interface Props {
+  items: string[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<ul class:list={['flex flex-wrap gap-x-5', className]}>
+  {items.map((item, i) => (
+    <li class="font-medium">
+      {item}
+      {i < items.length - 1 && (
+        <span aria-hidden="true" class="text-muted absolute pl-1.5">
+          ·
+        </span>
+      )}
+    </li>
+  ))}
+</ul>
