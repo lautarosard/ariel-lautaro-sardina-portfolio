@@ -2,12 +2,15 @@
 /** Full-width colour band with the shared content column inside. */
 interface Props {
   tone?: 'white' | 'surface' | 'brand';
-  as?: 'section' | 'div' | 'footer';
+  as?: 'section' | 'div' | 'header' | 'footer';
   id?: string;
+  /** Classes for the inner content column. */
   class?: string;
+  /** Classes for the full-width band. */
+  bandClass?: string;
 }
 
-const { tone = 'white', as: Tag = 'section', id, class: className } = Astro.props;
+const { tone = 'white', as: Tag = 'section', id, class: className, bandClass } = Astro.props;
 
 const tones = {
   white: 'bg-white text-ink [--button-secondary:var(--color-brand)]',
@@ -16,7 +19,7 @@ const tones = {
 };
 ---
 
-<Tag id={id} class:list={[tones[tone]]}>
+<Tag id={id} class:list={[tones[tone], bandClass]}>
   <div class:list={['wrap py-band', className]}>
     <slot />
   </div>

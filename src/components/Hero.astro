@@ -1,0 +1,43 @@
+---
+import { builtSections, hero, profile, seatMap } from '../data/portfolio';
+import Band from './Band.astro';
+import Button from './Button.astro';
+import SeatMap from './demos/SeatMap';
+
+const casesHref = '#casos';
+const showCases = builtSections.includes(casesHref.slice(1));
+---
+
+<Band
+  tone="brand"
+  bandClass="flex flex-1 flex-col justify-center"
+  class="grid grid-cols-1 items-center gap-8 pt-3! pb-10! lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-[clamp(2rem,4.4vw,4rem)] lg:pt-2!"
+>
+  {/* The heading scales with its column, so its longest word always fits. */}
+  <div class="@container flex flex-col items-start gap-4 lg:gap-5">
+    <h1 class="text-[length:min(var(--text-h1),10.4cqi)]">{hero.title}</h1>
+    <p class="text-on-brand-muted max-w-[52ch]">{hero.lead}</p>
+    <div class="flex flex-wrap gap-3 [--button-secondary:white]">
+      <Button href={profile.whatsapp}>{hero.primaryCta}</Button>
+      {showCases && (
+        <Button href={casesHref} variant="secondary">
+          {hero.secondaryCta}
+        </Button>
+      )}
+    </div>
+    {/* Wraps only at the separator, never inside a phrase. */}
+    <p class="text-on-brand-muted text-sm">
+      {hero.availability.split(' · ').map((part, i) => (
+        <>
+          {i > 0 && ' · '}
+          <span class="inline-block">{part}</span>
+        </>
+      ))}
+    </p>
+  </div>
+
+  <div class="mx-auto w-full max-w-[680px]">
+    <SeatMap client:visible />
+    <p class="text-on-brand-muted max-w-[68ch] text-sm">{seatMap.caption}</p>
+  </div>
+</Band>

@@ -1,0 +1,32 @@
+---
+import Band from './Band.astro';
+import { builtSections, nav, profile } from '../data/portfolio';
+
+const links = nav.filter(({ href }) => builtSections.includes(href.slice(1)));
+---
+
+<Band
+  as="header"
+  tone="brand"
+  class="flex flex-wrap items-center justify-between gap-x-8 [--spacing-band:0.5rem] lg:[--spacing-band:1rem]"
+>
+  <p class="font-heading flex min-h-11 items-center text-xl font-bold [font-stretch:112%]">
+    {profile.name}
+  </p>
+  {links.length > 0 && (
+    <nav>
+      <ul class="flex flex-wrap gap-x-7">
+        {links.map(({ href, label }) => (
+          <li>
+            <a
+              href={href}
+              class="hover:text-on-brand-muted active:bg-brand-deep inline-flex min-h-11 items-center underline-offset-8 transition-colors duration-200 hover:underline"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+</Band>

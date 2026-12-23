@@ -1,45 +1,12 @@
 ---
-import Band from '../components/Band.astro';
-import Button from '../components/Button.astro';
-import { hero, profile } from '../data/portfolio';
+import ContactLinks from '../components/ContactLinks.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
 import Base from '../layouts/Base.astro';
-
-// Temporary home until the hero is built in stage 3.
-const withoutProtocol = (url: string) => url.replace('https://', '');
-
-const links = [
-  { href: `mailto:${profile.email}`, label: profile.email },
-  { href: profile.linkedin, label: withoutProtocol(profile.linkedin) },
-  { href: profile.github, label: withoutProtocol(profile.github) },
-];
 ---
 
 <Base>
-  <Band
-    tone="brand"
-    class="flex min-h-svh flex-col justify-between gap-10 [--spacing-band:2rem] lg:[--spacing-band:3.5rem]"
-  >
-    <p class="font-semibold">{profile.name}</p>
-
-    <div class="grid grid-cols-1 gap-6 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-16">
-      <h1>{hero.title}</h1>
-      <div class="flex flex-col items-start gap-6">
-        <p class="text-on-brand-muted max-w-[52ch]">{hero.lead}</p>
-        <Button href={profile.whatsapp}>{hero.primaryCta}</Button>
-      </div>
-    </div>
-
-    <ul class="border-brand-soft/40 flex flex-col border-t pt-3 sm:flex-row sm:flex-wrap sm:gap-x-8">
-      {links.map(({ href, label }) => (
-        <li>
-          <a
-            href={href}
-            class="inline-flex min-h-11 items-center wrap-anywhere underline decoration-brand-soft underline-offset-4 transition-colors duration-200 hover:text-on-brand-muted hover:decoration-white hover:decoration-2 active:bg-brand-deep"
-          >
-            {label}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </Band>
+  <Header slot="header" />
+  <Hero />
+  <ContactLinks slot="footer" />
 </Base>
