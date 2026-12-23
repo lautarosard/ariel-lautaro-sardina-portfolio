@@ -1,0 +1,87 @@
+---
+import { toString as toQrSvg } from 'qrcode';
+import { seatMap, ticket } from '../data/portfolio';
+import { buildPlaces, INITIAL_PLACE_ID, type Place } from './demos/seatGeometry';
+import { placeName } from './demos/seatLogic';
+
+// Built from the same data as the map, so the default ticket matches its initial selection.
+const initial = buildPlaces().find((place) => place.id === INITIAL_PLACE_ID) as Place;
+const parts = placeName(initial, seatMap.names).split(', ');
+
+// Transparent background: the accent behind it is light enough for any scanner.
+const qr = await toQrSvg(Astro.site!.href, {
+  type: 'svg',
+  margin: 0,
+  color: { dark: '#111318', light: '#0000' },
+});
+---
+
+<figure>
+  <div class="bg-accent text-ink @container grid min-h-52 grid-cols-[minmax(0,1fr)_auto] overflow-hidden rounded-2xl lg:min-h-80">
+    <div class="flex flex-col justify-between gap-5 p-4 sm:p-6 lg:p-9">
+      <p class="text-sm font-semibold">{ticket.title}</p>
+      {/* Each part of the name stays whole; lines only break between them. */}
+      <p
+        data-ticket-place
+        class="font-heading text-[length:clamp(1.25rem,7.5cqi,2.75rem)] leading-[1.1] font-bold [font-stretch:112%]"
+      >
+        {parts.map((part, i) => (
+          <>
+            <span class="inline-block">
+              {part}
+              {i < parts.length - 1 && ','}
+            </span>{' '}
+          </>
+        ))}
+      </p>
+      <p class="text-sm">{ticket.disclaimer}</p>
+    </div>
+
+    <div class="border-ink/40 relative flex items-center border-l-2 border-dashed p-3 sm:p-5 lg:p-7">
+      {/* Notches centred on the dashed line: -1px is the middle of the 2px border. */}
+      <span
+        aria-hidden="true"
+        class="absolute top-0 -left-px size-6 -translate-1/2 rounded-full bg-white"
+      ></span>
+      <span
+        aria-hidden="true"
+        class="absolute top-full -left-px size-6 -translate-1/2 rounded-full bg-white"
+      ></span>
+      <div
+        data-ticket-qr
+        aria-hidden="true"
+        class="w-[clamp(5rem,27cqi,9.5rem)] [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
+        set:html={qr}
+      />
+    </div>
+  </div>
+
+  <figcaption class="text-muted mt-3 text-sm">
+    {ticket.caption.before}
+    <a
+      href="#mapa"
+      class="text-brand hover:decoration-brand active:bg-surface decoration-brand-soft underline underline-offset-4 hover:decoration-2"
+    >
+      {ticket.caption.link}
+    </a>
+    {ticket.caption.after}
+  </figcaption>
+</figure>
+
+<script>
+  import { SELECT_EVENT } from './demos/seatEvents';
+
+  const target = document.querySelector('[data-ticket-place]');
+
+  window.addEventListener(SELECT_EVENT, (event) => {
+    const parts = (event as CustomEvent<{ name: string }>).detail.name.split(', ');
+    target?.replaceChildren(
+      ...parts.flatMap((part, i) => {
+        const span = document.createElement('span');
+        span.className = 'inline-block';
+        span.textContent = i < parts.length - 1 ? `${part},` : part;
+        return [span, ' '];
+      }),
+    );
+  });
+</script>

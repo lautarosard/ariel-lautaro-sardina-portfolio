@@ -80,7 +80,7 @@ export const nav = [
 ];
 
 /** Sections already on the page. Nav links and buttons that point to one appear once it is listed. */
-export const builtSections: string[] = [];
+export const builtSections: string[] = ['casos'];
 
 export const hero = {
   availability: 'Disponible para proyectos freelance · Buenos Aires, Argentina',
@@ -334,4 +334,33 @@ export const seatMap = {
     sold: '{name}. Lugar vendido.',
     selected: '{name}. Lugar elegido.',
   },
+};
+
+export const ticket = {
+  title: 'Abono temporada 2027',
+  disclaimer: 'Muestra sin valor',
+  caption: {
+    before: 'Entrada ilustrativa. Muestra el lugar que elijas en el ',
+    link: 'mapa de la sala',
+    after: '.',
+  },
+};
+
+/** Every record here is fictional. */
+export const duplicateDetector = {
+  label: 'Cargar un expediente',
+  initialValue: 'ex 2026 481502',
+  examples: ['ex 2026 481502', 'EX202500913077', 'EX-2026-00500123'],
+  records: [
+    { code: 'EX-2026-00481502', title: 'Pedido de insumos', date: '09/12' },
+    { code: 'EX-2026-00479318', title: 'Reparación de mobiliario', date: '10/12' },
+    { code: 'EX-2025-00913077', title: 'Renovación de contrato', date: '11/12' },
+  ],
+  messages: {
+    duplicate: 'Duplicado: ya está cargado como {code}.',
+    new: 'Es nuevo. Se guarda con el núcleo {core}.',
+    incomplete: 'Falta el año o el número.',
+  },
+  caption:
+    'Recreación de la detección de duplicados, con datos ficticios. Escribí el número como quieras.',
 };

@@ -94,3 +94,7 @@ export function selectPlace(selectedId: string, place: Place): Selection {
 export function fill(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (match, key: string) => String(values[key] ?? match));
 }
+
+export function placeName(place: Place, templates: Record<Place['section'], string>): string {
+  return fill(templates[place.section], { row: place.row, number: place.number });
+}
