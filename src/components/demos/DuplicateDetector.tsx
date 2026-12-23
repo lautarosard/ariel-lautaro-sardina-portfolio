@@ -43,14 +43,7 @@ export default function DuplicateDetector() {
   };
 
   return (
-    <form
-      // Enter announces at once instead of waiting for the typing pause.
-      onSubmit={(event) => {
-        event.preventDefault();
-        setAnnouncement(message);
-      }}
-      className="rounded-2xl border border-line p-4 sm:p-7"
-    >
+    <div className="rounded-2xl border border-line p-4 sm:p-7">
       <label htmlFor="file-number" className="font-semibold">
         {copy.label}
       </label>
@@ -63,6 +56,11 @@ export default function DuplicateDetector() {
         autoCapitalize="characters"
         spellCheck={false}
         onChange={(event) => enter(event.target.value)}
+        // No <form>: without JavaScript, Enter must not reload the page.
+        onKeyDown={(event) => {
+          // Announces at once instead of waiting for the typing pause.
+          if (event.key === 'Enter') setAnnouncement(message);
+        }}
         className="mt-2 min-h-12 w-full rounded-md border-2 border-muted bg-background px-3.5 text-base transition-colors duration-200 hover:border-ink"
       />
 
@@ -120,6 +118,6 @@ export default function DuplicateDetector() {
           );
         })}
       </ul>
-    </form>
+    </div>
   );
 }
