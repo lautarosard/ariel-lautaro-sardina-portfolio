@@ -1,11 +1,28 @@
 ---
+import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import instrumentLatin from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import { a11y, profile, seo } from '../data/portfolio';
 import '../styles/global.css';
 
-interface Props {
-  title: string;
-}
+// Mirrors --color-brand: meta tags cannot read CSS variables.
+const themeColor = '#1f3fe0';
 
-const { title } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.role,
+  description: seo.description,
+  url: canonical,
+  email: `mailto:${profile.email}`,
+  telephone: profile.phone,
+  address: profile.location,
+  sameAs: [profile.linkedin, profile.github],
+};
+// Escaping "<" keeps any string from closing the script element.
+const jsonLd = JSON.stringify(person).replaceAll('<', '\\u003c');
 ---
 
 <!doctype html>
@@ -13,9 +30,38 @@ const { title } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    {!seo.indexable && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content={themeColor} />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={seo.title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={seo.title} />
+    <meta name="twitter:description" content={seo.description} />
+
+    <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={instrumentLatin} as="font" type="font/woff2" crossorigin />
+
+    <script type="application/ld+json" is:inline set:html={jsonLd} />
   </head>
   <body>
-    <slot />
+    <a
+      href="#contenido"
+      class="bg-ink sr-only text-white [--focus-ring:white] rounded-md font-semibold focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-3"
+    >
+      {a11y.skipLink}
+    </a>
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
   </body>
 </html>

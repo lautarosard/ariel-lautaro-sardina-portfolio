@@ -1,6 +1,136 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/instrument-sans/wght.css';
 
-@theme {
-  /* Placeholder: la paleta se define en la etapa 2. */
-  --color-placeholder: oklch(0.45 0.18 260);
+@theme static {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-brand: #1f3fe0;
+  --color-brand-soft: #a9bbff;
+  --color-brand-deep: #1531b8;
+  --color-on-brand-muted: #dbe3ff;
+  --color-accent: #d6fb41;
+  --color-accent-hover: color-mix(in oklab, #d6fb41 70%, white);
+  --color-accent-active: color-mix(in oklab, #d6fb41 85%, #111318);
+  --color-ink: #111318;
+  --color-muted: #555b68;
+  --color-line: #d5d8df;
+  --color-surface: #f0f1f4;
+
+  --font-heading: 'Archivo Variable', 'Archivo Fallback', sans-serif;
+  --font-sans: 'Instrument Sans Variable', 'Instrument Sans Fallback', sans-serif;
+
+  /* Fluid between 360px and 1280px viewports. Nothing goes below 14px. */
+  --text-xs: 0.875rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.55;
+  --text-h1: clamp(2.125rem, 1.685rem + 1.957vw, 3.25rem);
+  --text-h1--line-height: 1.08;
+  --text-h2: clamp(2rem, 1.511rem + 2.174vw, 3.25rem);
+  --text-h2--line-height: 1.1;
+  --text-h3: clamp(1.5rem, 1.158rem + 1.522vw, 2.375rem);
+  --text-h3--line-height: 1.15;
+
+  --spacing-gutter: max(5vw, 18px);
+  --spacing-band: clamp(3rem, 1.435rem + 6.957vw, 7rem);
+  --container-content: 1240px;
+}
+
+/* Metric-matched fallbacks to limit layout shift while the web fonts load. */
+@font-face {
+  font-family: 'Archivo Fallback';
+  font-weight: 700;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 111.5%;
+  ascent-override: 78.9%;
+  descent-override: 18.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Instrument Sans Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 101.3%;
+  ascent-override: 95.8%;
+  descent-override: 24.7%;
+  line-gap-override: 0%;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --focus-ring: var(--color-brand);
+  }
+
+  body {
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-stretch: 112%;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+  }
+
+  /* Below 360px long Spanish words no longer fit at the minimum heading size. */
+  @media (width < 360px) {
+    h1,
+    h2,
+    h3 {
+      hyphens: auto;
+    }
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Content column: up to 1240px, with side gutters. */
+@utility wrap {
+  width: 100%;
+  max-width: calc(var(--container-content) + 2 * var(--spacing-gutter));
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
 }

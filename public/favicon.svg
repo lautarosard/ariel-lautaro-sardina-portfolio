@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="7" fill="#1f3fe0"/>
+  <defs>
+    <path id="seat" d="M-2.3-2.2a2.3 2.3 0 0 1 4.6 0v3.4a1 1 0 0 1-1 1h-2.6a1 1 0 0 1-1-1z"/>
+  </defs>
+  <g fill="#fff">
+    <use href="#seat" transform="translate(9.6 12.6) rotate(27)"/>
+    <use href="#seat" transform="translate(16 14.4)"/>
+    <use href="#seat" transform="translate(22.4 12.6) rotate(-27)"/>
+    <use href="#seat" transform="translate(5.9 20) rotate(28)"/>
+    <use href="#seat" transform="translate(10.8 22.4) rotate(14)"/>
+    <use href="#seat" transform="translate(16 23.3)"/>
+    <use href="#seat" transform="translate(26.1 20) rotate(-28)"/>
+  </g>
+  <use href="#seat" fill="#d6fb41" transform="translate(21.2 22.4) rotate(-14)"/>
+</svg>

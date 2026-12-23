@@ -1,0 +1,25 @@
+---
+/** Link styled as a button. Use `primary` once per view: it owns the accent colour. */
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary';
+}
+
+const { href, variant = 'primary' } = Astro.props;
+
+const variants = {
+  primary: 'bg-accent text-ink hover:bg-accent-hover active:bg-accent-active',
+  secondary:
+    'border-2 border-current text-(--button-secondary) hover:bg-current/10 active:bg-current/20',
+};
+---
+
+<a
+  href={href}
+  class:list={[
+    'inline-flex min-h-12 items-center justify-center rounded-md px-6 py-3 text-center font-semibold transition duration-200 hover:-translate-y-0.5 active:translate-y-0',
+    variants[variant],
+  ]}
+>
+  <slot />
+</a>
