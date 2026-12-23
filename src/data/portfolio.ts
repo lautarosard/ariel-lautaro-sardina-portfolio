@@ -71,7 +71,12 @@ const caseList: { id: CaseId; demo: 'seat-map' | 'duplicates'; stack: string[] }
 
 /** `repo` adds a "view code" link. Only for repositories checked to hold no secrets. */
 const projectList: { id: ProjectId; client: string; stack: string[]; repo?: string }[] = [
-  { id: 'album', client: 'Fundación Puerta 18', stack: ['PWA', 'localStorage'] },
+  {
+    id: 'album',
+    client: 'Fundación Puerta 18',
+    stack: ['PWA', 'localStorage'],
+    repo: 'https://github.com/Proyectos-Puerta/AlbumPuerta',
+  },
   {
     id: 'eventQueue',
     client: 'Fundación Puerta 18',

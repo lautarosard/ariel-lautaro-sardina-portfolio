@@ -19,7 +19,7 @@ Fecha: 2026-12-23. Rama: `stage-7-screenshots`.
 
 ## Repositorios
 
-- Álbum digital: revisado (archivos actuales e historial). No se encontraron credenciales, pero quedó sin link a la espera de una confirmación que se pidió fuera de este repositorio.
+- Álbum digital: revisado (archivos actuales e historial), sin credenciales. Se enlazó por decisión de Lautaro.
 - EventQueue: no pasó la revisión. Se lanza sin link, por decisión de Lautaro.
 
 ## Textos alternativos (aprobados en los dos idiomas)
@@ -63,7 +63,6 @@ Fecha: 2026-12-23. Rama: `stage-7-screenshots`.
 
 ## Pendiente
 
-- La dirección del sitio impresa en los dos CV no es la de este proyecto; la versión `/en/` de esa dirección responde 404. Corregir antes del lanzamiento.
-- Álbum: confirmar si se enlaza.
+- Resuelto antes del merge: los dos CV enlazan este sitio, el inglés a `/en/`.
 - El panel muestra precios y el plano de la sala: confirmar que el teatro está de acuerdo si todavía no son públicos.
 - Etapa 8: QA final, imagen de Open Graph, quitar `noindex` y lanzamiento.
