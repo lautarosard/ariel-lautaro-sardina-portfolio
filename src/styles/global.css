@@ -4,23 +4,28 @@
 
 @theme static {
   --color-*: initial;
-  /* Semantic names only: stage 6 redefines some of these for the dark theme. */
-  --color-background: #fff;
+  /* Semantic names only. light-dark() holds both values of a token in one place. */
+  --color-background: light-dark(#fff, #0f1116);
   --color-on-brand: #fff;
   --color-on-accent: #111318;
-  --color-link: #1f3fe0;
-  --color-accent-soft: color-mix(in oklab, #d6fb41 35%, transparent);
-  --color-brand: #1f3fe0;
+  --color-link: light-dark(#1f3fe0, #9db1ff);
+  --color-accent-soft: light-dark(
+    color-mix(in oklab, #d6fb41 35%, transparent),
+    color-mix(in oklab, #d6fb41 14%, transparent)
+  );
+  --color-brand: light-dark(#1f3fe0, #1b36c4);
   --color-brand-soft: #a9bbff;
-  --color-brand-deep: #1531b8;
+  --color-brand-deep: light-dark(#1531b8, #12258a);
   --color-on-brand-muted: #dbe3ff;
   --color-accent: #d6fb41;
   --color-accent-hover: color-mix(in oklab, #d6fb41 70%, white);
   --color-accent-active: color-mix(in oklab, #d6fb41 85%, #111318);
-  --color-ink: #111318;
-  --color-muted: #555b68;
-  --color-line: #d5d8df;
-  --color-surface: #f0f1f4;
+  --color-ink: light-dark(#111318, #f3f4f7);
+  --color-muted: light-dark(#555b68, #a9afbd);
+  --color-line: light-dark(#d5d8df, #343946);
+  --color-surface: light-dark(#f0f1f4, #1b1e26);
+  /* Heavy section rules: softer than ink in dark, where ink is almost white. */
+  --color-rule: light-dark(#111318, #5b6273);
 
   --font-heading: 'Archivo Variable', 'Archivo Fallback', sans-serif;
   --font-sans: 'Instrument Sans Variable', 'Instrument Sans Fallback', sans-serif;
@@ -64,8 +69,17 @@
 
 @layer base {
   :root {
-    color-scheme: light;
+    /* Follows the system until data-theme, set by the script in <head>, says otherwise. */
+    color-scheme: light dark;
     --focus-ring: var(--color-link);
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
   }
 
   body {

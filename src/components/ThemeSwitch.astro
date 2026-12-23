@@ -1,0 +1,78 @@
+---
+import { getContent } from '../data/portfolio';
+
+const { a11y } = getContent(Astro.currentLocale);
+---
+
+{/* Hidden without JavaScript (no data-theme), where the system setting still applies. */}
+<button
+  type="button"
+  role="switch"
+  aria-checked="false"
+  aria-label={a11y.darkMode}
+  data-theme-switch
+  class="border-brand-soft hover:bg-on-brand/15 active:bg-brand-deep inline-flex size-11.5 cursor-pointer items-center justify-center rounded-md border transition-colors duration-200 [:root:not([data-theme])_&]:hidden"
+>
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    class="size-5 fill-none stroke-current stroke-2 [:root[data-theme=dark]_&]:hidden"
+  >
+    <circle cx="12" cy="12" r="4.5"></circle>
+    <path
+      stroke-linecap="round"
+      d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"
+    ></path>
+  </svg>
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    class="hidden size-5 fill-current [:root[data-theme=dark]_&]:block"
+  >
+    <path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1Z"></path>
+  </svg>
+</button>
+
+<script>
+  import { resolveTheme, STORAGE_KEY, themeColors } from '../styles/theme';
+
+  const root = document.documentElement;
+  const button = document.querySelector('[data-theme-switch]');
+  const system = matchMedia('(prefers-color-scheme: dark)');
+
+  // Kept in memory too, so the switch works when storage is blocked.
+  let choice: string | null = null;
+
+  const apply = () => {
+    const theme = resolveTheme(choice, system.matches);
+    root.dataset.theme = theme;
+    button?.setAttribute('aria-checked', String(theme === 'dark'));
+    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+      meta.content = themeColors[theme];
+    }
+  };
+
+  const restore = () => {
+    try {
+      choice = localStorage.getItem(STORAGE_KEY);
+    } catch {
+      // Blocked storage: keep what this page already has.
+    }
+    apply();
+  };
+
+  button?.addEventListener('click', () => {
+    choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try {
+      localStorage.setItem(STORAGE_KEY, choice);
+    } catch {
+      // The choice still holds for this page.
+    }
+    apply();
+  });
+  system.addEventListener('change', apply);
+  // Another tab, or a page restored from the back/forward cache, may hold an older choice.
+  addEventListener('storage', restore);
+  addEventListener('pageshow', restore);
+  restore();
+</script>

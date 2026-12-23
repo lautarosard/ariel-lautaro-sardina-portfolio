@@ -1,8 +1,10 @@
 ---
-import { education, experience, experienceLabels, techStack } from '../data/portfolio';
+import { getContent } from '../data/portfolio';
 import Band from './Band.astro';
 import CvLink from './CvLink.astro';
 import TagList from './TagList.astro';
+
+const { education, experience, experienceLabels, techStack } = getContent(Astro.currentLocale);
 ---
 
 <Band id="experiencia">

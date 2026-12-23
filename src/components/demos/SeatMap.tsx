@@ -1,5 +1,5 @@
 import { useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
-import { seatMap } from '../../data/portfolio';
+import type { SeatMapCopy } from '../../data/types';
 import './seat-map.css';
 import {
   BOX_SIZE,
@@ -23,8 +23,6 @@ import {
 const places = buildPlaces();
 const placeById = new Map(places.map((place) => [place.id, place]));
 const getPlace = (id: string) => placeById.get(id) as Place;
-
-const nameOf = (place: Place) => placeName(place, seatMap.names);
 
 const ARROWS: Record<string, Direction> = {
   ArrowUp: 'up',
@@ -62,7 +60,8 @@ function Shape({ place, grow = 0, ...props }: { place: Place; grow?: number; cla
   );
 }
 
-export default function SeatMap() {
+export default function SeatMap({ copy }: { copy: SeatMapCopy }) {
+  const nameOf = (place: Place) => placeName(place, copy.names);
   const [selection, setSelection] = useState<Selection>({
     selectedId: INITIAL_PLACE_ID,
     subjectId: INITIAL_PLACE_ID,
@@ -75,13 +74,13 @@ export default function SeatMap() {
   const [announcement, setAnnouncement] = useState('');
 
   const focused = getPlace(focusedId);
-  const message = fill(seatMap.messages[selection.outcome], {
+  const message = fill(copy.messages[selection.outcome], {
     name: nameOf(getPlace(selection.subjectId)),
   });
 
   const describe = (place: Place) => {
     const state = place.sold ? 'sold' : place.id === selection.selectedId ? 'selected' : 'free';
-    return fill(seatMap.focusStates[state], { name: nameOf(place) });
+    return fill(copy.focusStates[state], { name: nameOf(place) });
   };
 
   const choose = (place: Place) => {
@@ -124,7 +123,7 @@ export default function SeatMap() {
       <div
         role="application"
         tabIndex={0}
-        aria-label={seatMap.label}
+        aria-label={copy.label}
         className="seat-map-surface"
         onKeyDown={handleKeyDown}
         onFocus={() => setAnnouncement(describe(focused))}
@@ -156,7 +155,7 @@ export default function SeatMap() {
           <Shape place={focused} grow={RING_GAP} className="focus-ring" />
           <path className="stage" d="M270 558C300 500 340 494 400 494S500 500 530 558Z" />
           <text className="stage-label" x="400" y="548" textAnchor="middle">
-            {seatMap.stage}
+            {copy.stage}
           </text>
         </svg>
       </div>

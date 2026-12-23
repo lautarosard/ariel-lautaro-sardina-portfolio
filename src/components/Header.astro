@@ -1,23 +1,25 @@
 ---
 import Band from './Band.astro';
-import { builtSections, nav, profile } from '../data/portfolio';
+import { getContent } from '../data/portfolio';
+import LanguageSwitch from './LanguageSwitch.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
 
-const links = nav.filter(({ href }) => builtSections.includes(href.slice(1)));
+const { a11y, nav, profile } = getContent(Astro.currentLocale);
 ---
 
 <Band
   as="header"
   tone="brand"
-  class="flex flex-wrap items-center justify-between gap-x-8 [--spacing-band:0.5rem] lg:[--spacing-band:1rem]"
+  class="flex flex-wrap items-center justify-between gap-x-2 md:gap-x-4 lg:gap-x-7 [--spacing-band:0.5rem] lg:[--spacing-band:1rem]"
 >
-  <p class="font-heading flex min-h-11 items-center text-xl font-bold [font-stretch:112%]">
+  <p class="font-heading flex min-h-11 items-center text-xl font-bold [font-stretch:112%] max-[359px]:w-min max-[359px]:text-base max-[359px]:leading-tight">
     {profile.name}
   </p>
-  {/* On phones the nav takes its own row, which leaves the first one free for the stage 6 switches. */}
-  {links.length > 0 && (
-    <nav class="w-full md:w-auto">
-      <ul class="flex justify-between gap-x-2 text-sm md:justify-start md:gap-x-7 md:text-base">
-        {links.map(({ href, label }) => (
+  {/* On phones the nav takes its own row, below the name and the switches. */}
+  {nav.length > 0 && (
+    <nav aria-label={a11y.mainNav} class="order-last w-full md:order-none md:ml-auto md:w-auto">
+      <ul class="flex justify-between gap-x-2 text-sm md:justify-start md:gap-x-4 md:text-base lg:gap-x-7">
+        {nav.map(({ href, label }) => (
           <li>
             <a
               href={href}
@@ -30,4 +32,8 @@ const links = nav.filter(({ href }) => builtSections.includes(href.slice(1)));
       </ul>
     </nav>
   )}
+  <div class="flex items-center gap-1 sm:gap-2">
+    <LanguageSwitch />
+    <ThemeSwitch />
+  </div>
 </Band>

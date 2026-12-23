@@ -1,0 +1,45 @@
+---
+import { getContent, languages } from '../data/portfolio';
+
+const { a11y, lang } = getContent(Astro.currentLocale);
+---
+
+{/* Real links, so each language is a static page with its own URL. */}
+<div role="group" aria-label={a11y.language} class="border-brand-soft flex rounded-md border">
+  {Object.entries(languages).map(([code, language]) => (
+    <a
+      href={language.path}
+      hreflang={language.htmlLang}
+      lang={language.htmlLang}
+      aria-label={language.name}
+      aria-current={code === lang ? 'page' : undefined}
+      data-language
+      class="aria-[current=page]:bg-on-brand aria-[current=page]:text-brand not-aria-[current=page]:hover:bg-on-brand/15 not-aria-[current=page]:active:bg-brand-deep inline-flex min-h-11 min-w-11 items-center justify-center text-sm font-semibold transition-colors duration-200 first:rounded-l-[5px] last:rounded-r-[5px]"
+    >
+      {language.code}
+    </a>
+  ))}
+</div>
+
+<script>
+  /*
+   * Keeps the section when changing language: the one on screen, or else the one
+   * in the URL, since the header is only on screen at the top of the page.
+   */
+  const anchors = [...document.querySelectorAll<HTMLElement>('main section[id], [data-anchor]')];
+
+  const currentSection = () => {
+    const atEnd = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    if (atEnd) return anchors.at(-1)?.id;
+    const passed = anchors.filter((el) => el.getBoundingClientRect().top <= innerHeight * 0.4);
+    return passed.at(-1)?.id ?? location.hash.slice(1);
+  };
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-language]')) {
+    const keep = () => {
+      link.hash = currentSection() ?? '';
+    };
+    // Focus and pointerdown cover opening in a new tab or copying the link.
+    for (const type of ['focus', 'pointerdown', 'click']) link.addEventListener(type, keep);
+  }
+</script>
