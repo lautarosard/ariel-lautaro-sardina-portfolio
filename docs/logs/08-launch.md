@@ -39,6 +39,13 @@ Fecha: 2026-12-23. Rama: `stage-8-launch`. La indexación queda apagada.
 
 - WebKit (port de Windows) descarga dos veces las fuentes precargadas y lo avisa en consola. No se pudo comprobar en Safari real.
 
+## Ajustes de una revisión del sitio
+
+- Botones del inicio a todo el ancho debajo de 480 px.
+- `DotList` reemplaza a `TagList`: ningún renglón empieza ni termina con "·", en stacks, disponibilidad y footer.
+- Inicio en escritorio: 32 px arriba y 28 px abajo del texto; a 1280x720 la banda termina en 699 px.
+- Entrada: el texto va agrupado y el tamaño del lugar depende del ancho disponible y de su parte más larga. Los nombres largos entran de 320 a 1920 px; con ellos la entrada puede crecer un poco en pantallas intermedias.
+
 ## Probar en un teléfono real
 
 - Elegir lugares en el mapa con el dedo.

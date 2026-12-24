@@ -1,0 +1,36 @@
+---
+/**
+ * Inline list with a dot between items. Each dot sits to the left of its item, and the one that
+ * would open a line falls outside the clipped box: no line starts or ends with a separator.
+ */
+interface Props {
+  items: readonly string[];
+  /** `wide` spaces out tags; `text` reads like a sentence. */
+  spacing?: 'wide' | 'text';
+  class?: string;
+}
+
+const { items, spacing = 'wide', class: className } = Astro.props;
+
+const spacings = {
+  wide: { list: '-ml-5', item: 'pl-5', dot: 'left-1.5' },
+  text: { list: '-ml-4', item: 'pl-4', dot: 'left-2' },
+}[spacing];
+---
+
+<div class={className}>
+  <div class="overflow-x-clip">
+    <ul class:list={['flex flex-wrap', spacings.list]}>
+      {items.map((item, i) => (
+        <li class:list={['relative', spacings.item]}>
+          {i > 0 && (
+            <span aria-hidden="true" class:list={['absolute', spacings.dot]}>
+              ·
+            </span>
+          )}
+          {item}
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

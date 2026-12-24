@@ -2,7 +2,7 @@
 import { getContent, type CaseStudyContent } from '../data/portfolio';
 import CaseScreenshots from './CaseScreenshots.astro';
 import DuplicateDetector from './demos/DuplicateDetector';
-import TagList from './TagList.astro';
+import DotList from './DotList.astro';
 import Ticket from './Ticket.astro';
 
 interface Props {
@@ -65,6 +65,6 @@ const titleId = `case-${study.id}`;
         </li>
       ))}
     </ul>
-    <TagList items={study.stack} class="border-line mt-6 border-t pt-4" />
+    <DotList items={study.stack} class="border-line mt-6 border-t pt-4 font-medium" />
   </div>
 </article>
