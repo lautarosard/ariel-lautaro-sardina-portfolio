@@ -1,0 +1,15 @@
+---
+/** Technologies in a row, told apart by space alone, so a wrapped line leaves nothing behind. */
+interface Props {
+  items: readonly string[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<ul class:list={['flex flex-wrap gap-x-5 gap-y-1', className]}>
+  {items.map((item) => (
+    <li>{item}</li>
+  ))}
+</ul>

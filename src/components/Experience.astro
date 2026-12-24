@@ -2,7 +2,7 @@
 import { getContent } from '../data/portfolio';
 import Band from './Band.astro';
 import CvLink from './CvLink.astro';
-import DotList from './DotList.astro';
+import TagList from './TagList.astro';
 
 const { education, experience, experienceLabels, techStack } = getContent(Astro.currentLocale);
 ---
@@ -45,7 +45,7 @@ const { education, experience, experienceLabels, techStack } = getContent(Astro.
       {techStack.map(({ group, items }) => (
         <div>
           <h3 class="font-sans text-xl leading-snug [font-stretch:100%]">{group}</h3>
-          <DotList items={items} class="mt-3 font-medium" />
+          <TagList items={items} class="mt-3 font-medium" />
         </div>
       ))}
     </div>

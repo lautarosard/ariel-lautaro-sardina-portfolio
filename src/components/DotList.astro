@@ -1,30 +1,23 @@
 ---
 /**
- * Inline list with a dot between items. Each dot sits to the left of its item, and the one that
- * would open a line falls outside the clipped box: no line starts or ends with a separator.
+ * A sentence in parts, with a dot between them. Each dot sits to the left of its part, and the one
+ * that would open a line falls outside the clipped box: no line starts or ends with a separator.
  */
 interface Props {
   items: readonly string[];
-  /** `wide` spaces out tags; `text` reads like a sentence. */
-  spacing?: 'wide' | 'text';
   class?: string;
 }
 
-const { items, spacing = 'wide', class: className } = Astro.props;
-
-const spacings = {
-  wide: { list: '-ml-5', item: 'pl-5', dot: 'left-1.5' },
-  text: { list: '-ml-4', item: 'pl-4', dot: 'left-2' },
-}[spacing];
+const { items, class: className } = Astro.props;
 ---
 
 <div class={className}>
   <div class="overflow-x-clip">
-    <ul class:list={['flex flex-wrap', spacings.list]}>
+    <ul class="-ml-4 flex flex-wrap">
       {items.map((item, i) => (
-        <li class:list={['relative', spacings.item]}>
+        <li class="relative pl-4">
           {i > 0 && (
-            <span aria-hidden="true" class:list={['absolute', spacings.dot]}>
+            <span aria-hidden="true" class="absolute left-2">
               ·
             </span>
           )}

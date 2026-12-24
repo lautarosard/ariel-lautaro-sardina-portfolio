@@ -24,11 +24,7 @@ const { hero, profile, seatMap } = getContent(Astro.currentLocale);
         {hero.secondaryCta}
       </Button>
     </div>
-    <DotList
-      items={hero.availability.split(' · ')}
-      spacing="text"
-      class="text-on-brand-muted text-sm"
-    />
+    <DotList items={hero.availability.split(' · ')} class="text-on-brand-muted text-sm" />
     <CvLink class="-mt-2" />
   </div>
 
