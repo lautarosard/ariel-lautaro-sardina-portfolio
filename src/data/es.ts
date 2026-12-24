@@ -27,7 +27,7 @@ export const es: Copy = {
   hero: {
     availability: 'Disponible para proyectos freelance · Buenos Aires, Argentina',
     title: 'Desarrollo sistemas web a medida y automatizaciones para negocios.',
-    lead: 'Ayudo a empresas e instituciones a reemplazar planillas manuales y software obsoleto por plataformas modernas, seguras y fáciles de usar. Stack principal: TypeScript, Node.js, React y PostgreSQL.',
+    lead: 'Reemplazo planillas manuales y software obsoleto por plataformas modernas, seguras y fáciles de usar. Uso TypeScript, Node.js, React y PostgreSQL.',
     primaryCta: 'Consultar por un proyecto',
     secondaryCta: 'Ver casos de estudio',
     cvCta: 'Descargar CV (PDF)',
@@ -60,6 +60,7 @@ export const es: Copy = {
     solution: 'La solución',
     result: 'El resultado',
     technical: 'Cómo está hecho',
+    showTechnical: 'Ver cómo está hecho',
     sideProjects: 'Otros proyectos',
     repoLink: 'Ver código en GitHub',
   },
@@ -69,11 +70,11 @@ export const es: Copy = {
       client: 'Asociación Civil Juventus Lyrica, Teatro Avenida (CABA)',
       status: 'Desarrollo terminado, puesta en producción en curso',
       problem:
-        'La venta anual de abonos depende de un software de escritorio de 1999, atado a una sola PC. No hay pagos online ni registro de qué usuario hace cada cosa, y los pasos manuales se prestan a errores.',
+        'La venta de abonos depende de un programa de 1999 instalado en una sola PC, sin pagos online ni registro de quién hace cada cosa.',
       solution:
-        'Una plataforma web para la temporada 2027: tienda pública pensada para el celular y para mayores de 60 años, mapa de la sala, renovación con el DNI, cobro online con Mercado Pago o por transferencia, entradas con QR y un panel de boletería.',
+        'Una tienda online pensada también para mayores de 60: se elige el lugar, se paga y se obtiene la entrada con QR. Suma un panel de boletería.',
       result:
-        'Con la puesta en producción, la venta y la administración van a pasar a un solo sistema, accesible desde cualquier equipo y sin depender de hardware obsoleto.',
+        'La venta y la administración van a pasar a un solo sistema, accesible desde cualquier equipo.',
       highlights: [
         {
           title: 'Cobros con Mercado Pago',
@@ -102,11 +103,11 @@ export const es: Copy = {
       client: 'Oficina administrativa del sector público',
       status: 'En producción, en red local y sin internet',
       problem:
-        'El seguimiento diario de expedientes GDE se hacía en planillas. Un error de tipeo creaba un registro duplicado, no quedaba historial de cambios y la información podía perderse.',
+        'El seguimiento de expedientes se hacía en planillas: había duplicados por errores de tipeo, no quedaba historial y se podía perder información.',
       solution:
-        'Un sistema web interno, instalado en la red local, que centraliza el registro, la búsqueda y el seguimiento de expedientes y reingresos sin depender de una conexión a internet.',
+        'Un sistema web interno para cargar, buscar y seguir expedientes y reingresos. Funciona en la red local, sin internet.',
       result:
-        'Cada movimiento queda registrado, los números duplicados se detectan al cargar y toda la base se respalda automáticamente todos los días.',
+        'Cada movimiento queda registrado, los números duplicados se detectan al cargar y la base se respalda todos los días.',
       highlights: [
         {
           title: 'Duplicados por núcleo GDE',
@@ -202,19 +203,18 @@ export const es: Copy = {
     systems: {
       title: 'Sistemas internos a medida',
       description:
-        'Reemplazo planillas de Excel complejas y software viejo por aplicaciones web rápidas, con usuarios, permisos y respaldos automáticos.',
+        'Paso tus planillas y tu software viejo a un sistema web, con usuarios, permisos y respaldos automáticos.',
       exampleLink: 'Ver ejemplo: gestión de expedientes',
     },
     sales: {
       title: 'Ventas, pagos y reservas online',
       description:
-        'Plataformas adaptadas a celulares, con Mercado Pago integrado, gestión de cupos o stock y paneles de administración claros.',
+        'Tus clientes compran o reservan desde el celular, con Mercado Pago, y vos administrás todo desde un panel.',
       exampleLink: 'Ver ejemplo: abonos para un teatro',
     },
     maintenance: {
       title: 'Mantenimiento evolutivo y soporte',
-      description:
-        'Acompañamiento mensual para que el sistema siga funcionando, sumar mejoras y resolver incidencias.',
+      description: 'Acompañamiento mensual para que el sistema siga funcionando y mejorando.',
     },
   },
   experienceLabels: {
@@ -227,21 +227,21 @@ export const es: Copy = {
       company: 'Freelance',
       period: 'Oct 2026 – Presente',
       description:
-        'Desarrollo de punta a punta de sistemas web transaccionales y de gestión interna para clientes como Juventus Lyrica (Teatro Avenida).',
+        'Desarrollo de punta a punta de sistemas web de ventas y gestión interna, para clientes como Juventus Lyrica (Teatro Avenida).',
     },
     puerta18: {
       role: 'Technical Project Manager',
       company: 'Fundación Puerta 18',
       period: 'Ago 2026 – Presente',
       description:
-        'Coordinación técnica y operativa de equipos de diseño, producción y desarrollo para la Expo 2026. Diseño de arquitectura y UX de dos PWAs interactivas.',
+        'Coordinación de los equipos de diseño, producción y desarrollo para la Expo 2026. Arquitectura y UX de dos PWAs interactivas.',
     },
     irsa: {
       role: 'QA Automation / Analyst Jr',
       company: 'IRSA Propiedades Comerciales (Programa Primer Empleo)',
       period: 'Mar 2026 – Jul 2026',
       description:
-        'Arquitectura de automatización funcional desde cero para plataformas internas en Microsoft Teams, con Python, Selenium y Page Object Model. Pipelines de CI/CD en Azure DevOps y saneamiento de backlog en Jira y Power BI.',
+        'Automatización de pruebas desde cero para plataformas internas en Microsoft Teams, con Python y Selenium. CI/CD en Azure DevOps.',
     },
   },
   education: {

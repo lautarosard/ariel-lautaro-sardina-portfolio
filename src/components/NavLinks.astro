@@ -16,7 +16,8 @@ const { a11y, nav } = getContent(Astro.currentLocale);
         <li>
           <a
             href={href}
-            class="hover:text-on-brand-muted active:bg-brand-deep inline-flex min-h-11 min-w-11 items-center underline-offset-8 transition-colors duration-200 hover:underline"
+            data-section-link
+            class="hover:text-on-brand-muted active:bg-brand-deep inline-flex min-h-11 min-w-11 items-center underline-offset-8 transition-colors duration-200 hover:underline aria-[current=location]:underline aria-[current=location]:decoration-2"
           >
             {label}
           </a>

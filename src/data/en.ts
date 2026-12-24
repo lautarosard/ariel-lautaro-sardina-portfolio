@@ -27,7 +27,7 @@ export const en: Copy = {
   hero: {
     availability: 'Available for freelance projects · Buenos Aires, Argentina',
     title: 'I build custom web systems and automation for businesses.',
-    lead: 'I help companies and institutions replace manual spreadsheets and outdated software with modern, secure platforms that are easy to use. Main stack: TypeScript, Node.js, React and PostgreSQL.',
+    lead: 'I replace manual spreadsheets and outdated software with modern, secure, easy-to-use platforms. Stack: TypeScript, Node.js, React and PostgreSQL.',
     primaryCta: 'Talk about a project',
     secondaryCta: 'See case studies',
     cvCta: 'Download CV (PDF)',
@@ -60,6 +60,7 @@ export const en: Copy = {
     solution: 'The solution',
     result: 'The result',
     technical: 'How it is built',
+    showTechnical: 'See how it is built',
     sideProjects: 'Other projects',
     repoLink: 'View code on GitHub',
   },
@@ -69,12 +70,11 @@ export const en: Copy = {
       client: 'Asociación Civil Juventus Lyrica, Teatro Avenida (Buenos Aires)',
       status: 'Development finished, production launch in progress',
       problem:
-        'Yearly season ticket sales depend on desktop software from 1999, tied to a single PC. There are no online payments and no record of which user did what, and the manual steps invite mistakes.',
+        'Season ticket sales depend on a 1999 program installed on a single PC, with no online payments and no record of who did what.',
       solution:
-        'A web platform for the 2027 season: a public store designed for phones and for people over 60, a seating plan, renewal by ID number, online payment through Mercado Pago or by bank transfer, tickets with a QR code, and a box office panel.',
+        'An online store designed with people over 60 in mind: choose a seat, pay and get a ticket with a QR code. It includes a box office panel.',
       resultLabel: 'What will change',
-      result:
-        'Once in production, sales and administration will move to a single system, available from any computer and with no dependence on obsolete hardware.',
+      result: 'Sales and administration will move to a single system, available from any computer.',
       highlights: [
         {
           title: 'Payments with Mercado Pago',
@@ -103,11 +103,11 @@ export const en: Copy = {
       client: 'Public-sector administrative office',
       status: 'In production, on a local network with no internet',
       problem:
-        'Daily tracking of electronic case files (GDE) was done in spreadsheets. A typo created a duplicate record, there was no change history, and information could be lost.',
+        'Files were tracked in spreadsheets: typos created duplicates, there was no change history, and information could be lost.',
       solution:
-        'An internal web system, installed on the local network, that brings together the registration, search and tracking of files and re-entries without relying on an internet connection.',
+        'An internal web system to register, search and track files and re-entries. It runs on the local network, with no internet.',
       result:
-        'Every movement is recorded, duplicate file numbers are caught on entry, and the whole database is backed up automatically every day.',
+        'Every movement is recorded, duplicate file numbers are caught on entry, and the database is backed up every day.',
       highlights: [
         {
           title: 'Duplicates by GDE core',
@@ -204,19 +204,18 @@ export const en: Copy = {
     systems: {
       title: 'Custom internal systems',
       description:
-        'I replace complex Excel spreadsheets and old software with fast web applications, with users, permissions and automatic backups.',
+        'I turn your spreadsheets and old software into a web system with users, permissions and automatic backups.',
       exampleLink: 'See example: administrative file management',
     },
     sales: {
       title: 'Online sales, payments and bookings',
       description:
-        'Platforms that work well on phones, with Mercado Pago built in, capacity or stock management, and clear admin panels.',
+        'Your customers buy or book from their phones with Mercado Pago, and you manage everything from one panel.',
       exampleLink: 'See example: theatre season tickets',
     },
     maintenance: {
       title: 'Ongoing maintenance and support',
-      description:
-        'Monthly support to keep the system running, add improvements and resolve issues.',
+      description: 'Monthly support to keep the system running and improving.',
     },
   },
   experienceLabels: {
@@ -229,21 +228,21 @@ export const en: Copy = {
       company: 'Freelance',
       period: 'Oct 2026 – Present',
       description:
-        'End-to-end development of transactional and internal management web systems for clients including Juventus Lyrica (Teatro Avenida).',
+        'End-to-end development of sales and internal management web systems, for clients including Juventus Lyrica (Teatro Avenida).',
     },
     puerta18: {
       role: 'Technical Project Manager',
       company: 'Fundación Puerta 18',
       period: 'Aug 2026 – Present',
       description:
-        'Technical and operational coordination of design, production and development teams for Expo 2026. Architecture and UX design for two interactive PWAs.',
+        'Coordination of the design, production and development teams for Expo 2026. Architecture and UX for two interactive PWAs.',
     },
     irsa: {
       role: 'QA Automation / Analyst Jr',
       company: 'IRSA Propiedades Comerciales (first-job programme)',
       period: 'Mar 2026 – Jul 2026',
       description:
-        'Built a functional test automation architecture from scratch for internal Microsoft Teams platforms, with Python, Selenium and the Page Object Model. CI/CD pipelines in Azure DevOps and backlog clean-up in Jira and Power BI.',
+        'Test automation built from scratch for internal Microsoft Teams platforms, with Python and Selenium. CI/CD in Azure DevOps.',
     },
   },
   education: {
