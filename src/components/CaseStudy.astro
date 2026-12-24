@@ -55,16 +55,32 @@ const titleId = `case-${study.id}`;
 
   <Gallery caseId={study.id} class="lg:col-span-2" />
 
-  <div class="bg-surface rounded-2xl p-5 sm:p-7 lg:col-span-2 lg:p-9">
-    <h4 class="font-heading text-xl font-bold [font-stretch:112%]">{caseLabels.technical}</h4>
-    <ul class="mt-5 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-      {study.highlights.map(({ title, detail }) => (
-        <li>
-          <p class="font-semibold">{title}</p>
-          <p class="mt-1 max-w-[62ch] text-sm leading-relaxed">{detail}</p>
-        </li>
-      ))}
-    </ul>
-    <TagList items={study.stack} class="border-line mt-6 border-t pt-4 font-medium" />
+  <div class="bg-surface rounded-2xl lg:col-span-2">
+    {/* A summary hides the role of anything inside it, so the heading sits outside. */}
+    <h4 class="sr-only">{caseLabels.technical}</h4>
+    <details class="group">
+      <summary class="hover:text-link font-heading flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-3 text-lg font-bold transition-colors duration-200 [font-stretch:112%] focus-visible:-outline-offset-3 sm:px-7 lg:px-9 [&::-webkit-details-marker]:hidden">
+        {caseLabels.showTechnical}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          class="size-5 shrink-0 fill-none stroke-current stroke-2 transition-transform duration-200 group-open:rotate-180"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7" />
+        </svg>
+      </summary>
+      <ul class="grid gap-6 px-5 pt-2 pb-5 sm:px-7 md:grid-cols-2 md:gap-x-10 lg:px-9">
+        {study.highlights.map(({ title, detail }) => (
+          <li>
+            <p class="font-semibold">{title}</p>
+            <p class="mt-1 max-w-[62ch] text-[1rem] leading-relaxed">{detail}</p>
+          </li>
+        ))}
+      </ul>
+    </details>
+    <TagList
+      items={study.stack}
+      class="border-line mx-5 border-t py-4 font-medium sm:mx-7 lg:mx-9"
+    />
   </div>
 </article>
