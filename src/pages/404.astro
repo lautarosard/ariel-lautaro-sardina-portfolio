@@ -1,0 +1,32 @@
+---
+import { getContent, languages } from '../data/portfolio';
+import Base from '../layouts/Base.astro';
+
+// One static file answers for both languages, so it shows both. Spanish leads.
+const versions = (['es', 'en'] as const).map((lang) => ({
+  ...getContent(lang).notFound,
+  ...languages[lang],
+}));
+---
+
+<Base notFound>
+  <div class="bg-brand text-on-brand flex flex-1 items-center [--focus-ring:var(--color-on-brand)]">
+    <div class="wrap py-band grid gap-12">
+      {versions.map(({ title, home, path, htmlLang }, i) => {
+        const Heading = i === 0 ? 'h1' : 'h2';
+        return (
+          <div lang={htmlLang} class="grid justify-items-start gap-6">
+            <Heading class={i === 0 ? '' : 'text-h3!'}>{title}</Heading>
+            <a
+              href={path}
+              hreflang={htmlLang}
+              class="border-on-brand hover:bg-on-brand/10 active:bg-on-brand/20 inline-flex min-h-12 items-center rounded-md border-2 px-6 font-semibold transition-colors duration-200"
+            >
+              {home}
+            </a>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</Base>

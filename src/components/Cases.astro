@@ -2,6 +2,7 @@
 import { getContent } from '../data/portfolio';
 import Band from './Band.astro';
 import CaseStudy from './CaseStudy.astro';
+import TagList from './TagList.astro';
 
 const { caseLabels, caseStudies, sideProjects } = getContent(Astro.currentLocale);
 ---
@@ -28,7 +29,7 @@ const { caseLabels, caseStudies, sideProjects } = getContent(Astro.currentLocale
           </div>
           <div class="max-w-[68ch] text-sm leading-relaxed">
             <p>{project.summary}</p>
-            <p class="text-muted mt-1">{project.stack.join(' · ')}</p>
+            <TagList items={project.stack} class="text-muted mt-1" />
             {project.repo && (
               <p>
                 <a

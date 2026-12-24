@@ -1,17 +1,14 @@
 ---
 import { getContent } from '../data/portfolio';
 import Band from './Band.astro';
+import DotList from './DotList.astro';
 
 const { profile } = getContent(Astro.currentLocale);
 ---
 
 <Band as="footer" tone="brand" class="[--spacing-band:1.25rem]">
-  <p class="border-brand-soft/40 border-t pt-5 text-sm">
-    {[profile.name, profile.role, profile.location].map((part, i) => (
-      <>
-        {i > 0 && ' · '}
-        <span class="inline-block">{part}</span>
-      </>
-    ))}
-  </p>
+  <DotList
+    items={[profile.name, profile.role, profile.location]}
+    class="border-brand-soft/40 border-t pt-5 text-sm"
+  />
 </Band>

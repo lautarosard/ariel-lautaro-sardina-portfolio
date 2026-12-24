@@ -1,0 +1,29 @@
+---
+/**
+ * A sentence in parts, with a dot between them. Each dot sits to the left of its part, and the one
+ * that would open a line falls outside the clipped box: no line starts or ends with a separator.
+ */
+interface Props {
+  items: readonly string[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<div class={className}>
+  <div class="overflow-x-clip">
+    <ul class="-ml-4 flex flex-wrap">
+      {items.map((item, i) => (
+        <li class="relative pl-4">
+          {i > 0 && (
+            <span aria-hidden="true" class="absolute left-2">
+              ·
+            </span>
+          )}
+          {item}
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

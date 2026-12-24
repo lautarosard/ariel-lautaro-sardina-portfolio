@@ -33,11 +33,24 @@ export const cvFiles: Record<Lang, string> = {
   en: '/cv/CV_Lautaro_Sardina_EN.pdf',
 };
 
-/** Stays false until launch (stage 7), so search engines skip the unfinished site. */
-export const indexable = false;
+/** The single switch for search engines: noindex, robots.txt and the sitemap follow it. */
+export const indexable: boolean = false;
 
-/** Sections already on the page. Nav links and buttons that point to one appear once it is listed. */
-export const builtSections: SectionId[] = ['casos', 'servicios', 'experiencia', 'contacto'];
+/** hreflang links of the one page, x-default included. */
+export const alternateLinks = (site: URL) =>
+  [...Object.values(languages), { ...languages[defaultLang], htmlLang: 'x-default' }].map(
+    ({ htmlLang, path }) => ({ hreflang: htmlLang, href: new URL(path, site).href }),
+  );
+
+/** Drawn by scripts/social/render.mjs. */
+export const socialImage = {
+  width: 1200,
+  height: 630,
+  path: (lang: Lang) => `/social/og-${lang}.png`,
+};
+
+/** The nav, in page order. */
+const sectionIds: SectionId[] = ['casos', 'servicios', 'experiencia', 'contacto'];
 
 const caseList: { id: CaseId; demo: 'seat-map' | 'duplicates'; stack: string[] }[] = [
   {
@@ -146,7 +159,7 @@ export function getContent(locale: string | undefined) {
       ...copy.profile,
       whatsapp: `https://wa.me/${identity.whatsappNumber}?text=${encodeURIComponent(copy.profile.whatsappMessage)}`,
     },
-    nav: builtSections.map((id) => ({ label: copy.nav[id], href: `#${id}` })),
+    nav: sectionIds.map((id) => ({ label: copy.nav[id], href: `#${id}` })),
     caseStudies: caseList.map((item) => ({
       resultLabel: copy.caseLabels.result,
       ...item,
