@@ -18,9 +18,63 @@ const { profile } = getContent(Astro.currentLocale);
       <ThemeSwitch />
     </div>
   </div>
+  {/* How far down the page we are. Empty, and so invisible, without JavaScript. */}
+  <div
+    aria-hidden="true"
+    data-progress
+    class="bg-accent absolute bottom-0 left-0 h-[3px] w-full origin-left"
+    style="transform: scaleX(0)"
+  ></div>
 </header>
 
 {/* On phones the nav scrolls away, so only the slim row above stays on screen. */}
 <div class="bg-brand text-on-brand [--focus-ring:var(--color-on-brand)] md:hidden">
   <NavLinks class="wrap" />
 </div>
+
+<script>
+  const header = document.querySelector('header');
+  const bar = document.querySelector<HTMLElement>('[data-progress]');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-section-link]')];
+  // The nav is the list of sections: one link per section, repeated for phones and desktop.
+  const sections = [...new Set(links.map((link) => link.hash))].flatMap(
+    (hash) => document.querySelector<HTMLElement>(hash) ?? [],
+  );
+  let queued = false;
+
+  const currentSection = (atEnd: boolean) => {
+    const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
+    // The first one waits until the hero is gone; the rest take over higher up the screen.
+    const passed = sections.filter((section, i) => {
+      const line = i === 0 ? headerBottom + 16 : innerHeight * 0.4;
+      return section.getBoundingClientRect().top <= line;
+    });
+    // The last section may be too short to ever reach its line.
+    return atEnd ? sections.at(-1) : passed.at(-1);
+  };
+
+  const update = () => {
+    queued = false;
+    const range = document.documentElement.scrollHeight - innerHeight;
+    const progress = range > 0 ? Math.min(Math.max(scrollY / range, 0), 1) : 0;
+    if (bar) bar.style.transform = `scaleX(${progress})`;
+
+    const current = currentSection(range > 0 && scrollY >= range - 2);
+    for (const link of links) {
+      if (link.hash === `#${current?.id}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  };
+
+  const schedule = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  };
+
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule, { passive: true });
+  // Opening a details block or loading a demo changes the height of the page.
+  new ResizeObserver(schedule).observe(document.body);
+  schedule();
+</script>
