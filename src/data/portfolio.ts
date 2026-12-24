@@ -36,6 +36,9 @@ export const cvFiles: Record<Lang, string> = {
 /** The single switch for search engines: noindex, robots.txt and the sitemap follow it. */
 export const indexable: boolean = true;
 
+/** Proves ownership of the site to Google Search Console. Public: it is served in the page. */
+export const googleSiteVerification = 'Qi9zkQa0KL6PUw9ykHryjYopuNZ3pbrjOrVm9Hs9PxQ';
+
 /** hreflang links of the one page, x-default included. */
 export const alternateLinks = (site: URL) =>
   [...Object.values(languages), { ...languages[defaultLang], htmlLang: 'x-default' }].map(

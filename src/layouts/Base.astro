@@ -1,7 +1,14 @@
 ---
 import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import instrumentLatin from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
-import { alternateLinks, getContent, indexable, languages, socialImage } from '../data/portfolio';
+import {
+  alternateLinks,
+  getContent,
+  googleSiteVerification,
+  indexable,
+  languages,
+  socialImage,
+} from '../data/portfolio';
 import '../styles/global.css';
 import { resolveTheme, STORAGE_KEY, themeColors } from '../styles/theme';
 
@@ -53,6 +60,7 @@ const jsonLd = JSON.stringify(person).replaceAll('<', '\\u003c');
     <title>{title}</title>
     <meta name="description" content={seo.description} />
     {(notFound || !indexable) && <meta name="robots" content="noindex" />}
+    {!notFound && <meta name="google-site-verification" content={googleSiteVerification} />}
     {!notFound && <link rel="canonical" href={canonical} />}
     {!notFound &&
       alternateLinks(Astro.site!).map(({ hreflang, href }) => (
