@@ -34,7 +34,7 @@ export const cvFiles: Record<Lang, string> = {
 };
 
 /** The single switch for search engines: noindex, robots.txt and the sitemap follow it. */
-export const indexable: boolean = false;
+export const indexable: boolean = true;
 
 /** hreflang links of the one page, x-default included. */
 export const alternateLinks = (site: URL) =>
