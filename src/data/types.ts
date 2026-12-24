@@ -73,6 +73,8 @@ export interface Copy {
     solution: string;
     result: string;
     technical: string;
+    /** Opens the collapsed block that `technical` names. */
+    showTechnical: string;
     sideProjects: string;
     repoLink: string;
   };

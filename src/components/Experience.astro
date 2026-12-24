@@ -17,7 +17,7 @@ const { education, experience, experienceLabels, techStack } = getContent(Astro.
     <ol class="divide-line border-line divide-y border-t">
       {experience.map(({ role, company, period, description }) => (
         <li class="grid gap-x-6 gap-y-1 py-6 sm:grid-cols-[10rem_minmax(0,1fr)]">
-          <p class="text-sm font-semibold sm:pt-1">{period}</p>
+          <p class="text-muted text-sm tabular-nums sm:pt-1">{period}</p>
           <div>
             <h3 class="font-sans text-xl leading-snug [font-stretch:100%]">{role}</h3>
             <p class="text-muted">{company}</p>
@@ -37,7 +37,7 @@ const { education, experience, experienceLabels, techStack } = getContent(Astro.
             <li>
               <p class="font-semibold">{degree}</p>
               <p>{school}</p>
-              <p class="text-muted text-sm">{period}</p>
+              <p class="text-muted text-sm tabular-nums">{period}</p>
             </li>
           ))}
         </ul>
