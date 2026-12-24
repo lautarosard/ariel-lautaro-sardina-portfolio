@@ -46,7 +46,7 @@ export const es: Copy = {
     messages: {
       boxSelected: '{name}: bloqueado entero, nadie más puede comprarlo.',
       seatSelected: '{name}: reservada para vos.',
-      sold: '{name}: ya está vendido. Elegí otro.',
+      sold: '{name}: ese lugar ya está vendido. Elegí otro.',
     },
     focusStates: {
       free: '{name}. Lugar libre.',
@@ -71,7 +71,7 @@ export const es: Copy = {
       problem:
         'La venta anual de abonos depende de un software de escritorio de 1999, atado a una sola PC. No hay pagos online ni registro de qué usuario hace cada cosa, y los pasos manuales se prestan a errores.',
       solution:
-        'Una plataforma web para la temporada 2027: tienda pública pensada para el celular y para mayores de 60 años, mapa de la sala, renovación con el DNI, cobro con tarjeta, Mercado Pago o transferencia, entradas con QR y un panel de boletería.',
+        'Una plataforma web para la temporada 2027: tienda pública pensada para el celular y para mayores de 60 años, mapa de la sala, renovación con el DNI, cobro online con Mercado Pago o por transferencia, entradas con QR y un panel de boletería.',
       result:
         'Con la puesta en producción, la venta y la administración van a pasar a un solo sistema, accesible desde cualquier equipo y sin depender de hardware obsoleto.',
       highlights: [
@@ -106,7 +106,7 @@ export const es: Copy = {
       solution:
         'Un sistema web interno, instalado en la red local, que centraliza el registro, la búsqueda y el seguimiento de expedientes y reingresos sin depender de una conexión a internet.',
       result:
-        'Cada movimiento queda registrado, los duplicados críticos se detectan al cargar y toda la base se respalda automáticamente todos los días.',
+        'Cada movimiento queda registrado, los números duplicados se detectan al cargar y toda la base se respalda automáticamente todos los días.',
       highlights: [
         {
           title: 'Duplicados por núcleo GDE',
@@ -133,6 +133,8 @@ export const es: Copy = {
     note: 'Pantallas del sistema, con datos ficticios.',
     enlarge: 'Ampliar imagen',
     close: 'Cerrar',
+    fullSize: 'Ver en detalle',
+    fit: 'Ajustar a la pantalla',
     images: {
       panel: {
         caption:
@@ -187,7 +189,7 @@ export const es: Copy = {
     album: {
       title: 'Álbum digital interactivo',
       summary:
-        'PWA gamificada para recorrer los stands de la Expo 2026 escaneando códigos QR. Guarda el avance en el propio teléfono, sin registro ni login.',
+        'PWA gamificada para recorrer los stands de la Expo 2026 escaneando códigos QR. Guarda el avance en el propio teléfono, sin registro.',
     },
     eventQueue: {
       title: 'EventQueue',
@@ -225,7 +227,7 @@ export const es: Copy = {
       company: 'Freelance',
       period: 'Oct 2026 – Presente',
       description:
-        'Desarrollo de punta a punta de sistemas web transaccionales y de gestión interna para clientes reales, entre ellos Juventus Lyrica (Teatro Avenida).',
+        'Desarrollo de punta a punta de sistemas web transaccionales y de gestión interna para clientes como Juventus Lyrica (Teatro Avenida).',
     },
     puerta18: {
       role: 'Technical Project Manager',

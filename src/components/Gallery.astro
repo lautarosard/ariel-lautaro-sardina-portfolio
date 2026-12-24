@@ -1,0 +1,60 @@
+---
+/**
+ * The screenshots of one case study. From 48rem they share a row: each figure grows in proportion
+ * to its aspect ratio, so all images end up exactly as tall as each other. Below that they stack.
+ */
+import { getContent } from '../data/portfolio';
+import type { CaseId } from '../data/types';
+import { galleries } from './galleries';
+import Shot from './Shot.astro';
+
+interface Props {
+  caseId: CaseId;
+  class?: string;
+}
+
+const { caseId, class: className } = Astro.props;
+const { screenshots } = getContent(Astro.currentLocale);
+const { images, note, enlarge } = screenshots;
+const shots = galleries[caseId];
+const totalRatio = shots.reduce((sum, { thumb }) => sum + thumb.width / thumb.height, 0);
+
+/*
+ * Rendered widths, for the browser to pick a file. From 48rem the gutters are 5vw each, the content
+ * stops at 1240px, and 88px of it are the panel's padding (64) and the gap between figures (24).
+ */
+const sizes = (ratio: number, portrait: boolean) => {
+  const share = ratio / totalRatio;
+  return [
+    `(min-width: 1378px) ${Math.ceil((1240 - 88) * share)}px`,
+    `(min-width: 768px) calc(${Math.ceil(90 * share)}vw - ${Math.floor(88 * share)}px)`,
+    portrait ? 'min(240px, 56vw)' : 'calc(90vw - 32px)',
+  ].join(', ');
+};
+---
+
+<div
+  data-gallery
+  class:list={[
+    'bg-brand text-on-brand rounded-2xl p-4 [--focus-ring:var(--color-on-brand)] md:p-8',
+    className,
+  ]}
+>
+  <div class="flex flex-col gap-8 md:flex-row md:items-start md:gap-6">
+    {shots.map(({ id, thumb, full }) => {
+      const ratio = thumb.width / thumb.height;
+      return (
+        <Shot
+          id={`shot-${id}`}
+          thumb={thumb}
+          full={full}
+          {...images[id]}
+          enlarge={enlarge}
+          sizes={sizes(ratio, ratio < 1 && id === 'phone')}
+          portrait={id === 'phone'}
+        />
+      );
+    })}
+  </div>
+  <p class="border-brand-soft/40 text-on-brand-muted mt-6 border-t pt-4 text-sm">{note}</p>
+</div>

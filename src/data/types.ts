@@ -86,6 +86,9 @@ export interface Copy {
     note: string;
     enlarge: string;
     close: string;
+    /** The dialog's toggle: show the image at its real size, or fit it back. */
+    fullSize: string;
+    fit: string;
     images: Record<ShotId, { caption: string; alt: string }>;
   };
   ticket: {

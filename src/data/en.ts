@@ -71,7 +71,7 @@ export const en: Copy = {
       problem:
         'Yearly season ticket sales depend on desktop software from 1999, tied to a single PC. There are no online payments and no record of which user did what, and the manual steps invite mistakes.',
       solution:
-        'A web platform for the 2027 season: a public store designed for phones and for people over 60, a seating plan, renewal by ID number, payment by card, Mercado Pago or bank transfer, tickets with a QR code, and a box office panel.',
+        'A web platform for the 2027 season: a public store designed for phones and for people over 60, a seating plan, renewal by ID number, online payment through Mercado Pago or by bank transfer, tickets with a QR code, and a box office panel.',
       resultLabel: 'What will change',
       result:
         'Once in production, sales and administration will move to a single system, available from any computer and with no dependence on obsolete hardware.',
@@ -107,7 +107,7 @@ export const en: Copy = {
       solution:
         'An internal web system, installed on the local network, that brings together the registration, search and tracking of files and re-entries without relying on an internet connection.',
       result:
-        'Every movement is recorded, critical duplicates are caught on entry, and the whole database is backed up automatically every day.',
+        'Every movement is recorded, duplicate file numbers are caught on entry, and the whole database is backed up automatically every day.',
       highlights: [
         {
           title: 'Duplicates by GDE core',
@@ -135,6 +135,8 @@ export const en: Copy = {
     note: 'Screens from the system, with fictional data. The interface is in Spanish.',
     enlarge: 'Enlarge image',
     close: 'Close',
+    fullSize: 'View at full size',
+    fit: 'Fit to screen',
     images: {
       panel: {
         caption:
@@ -227,7 +229,7 @@ export const en: Copy = {
       company: 'Freelance',
       period: 'Oct 2026 – Present',
       description:
-        'End-to-end development of transactional and internal management web systems for real clients, including Juventus Lyrica (Teatro Avenida).',
+        'End-to-end development of transactional and internal management web systems for clients including Juventus Lyrica (Teatro Avenida).',
     },
     puerta18: {
       role: 'Technical Project Manager',
